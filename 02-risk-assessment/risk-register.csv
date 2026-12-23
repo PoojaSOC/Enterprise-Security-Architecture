@@ -1,1 +1,15 @@
 
+Risk ID,Security Risk,Likelihood,Impact,Risk Score,Severity,Recommended Treatment,Proposed Risk Owner
+R-01,Phishing and credential compromise,5,5,25,Critical,"MFA; Conditional Access; Defender for Office 365",Identity and Email Security
+R-02,Ransomware infection,5,5,25,Critical,"Defender for Endpoint; ASR; Protected backups",Endpoint Security
+R-03,Azure storage data exposure,4,5,20,Critical,"Azure Policy; CSPM; Private endpoints",Cloud Security
+R-04,Delayed threat detection,5,4,20,Critical,"Microsoft Sentinel; Defender XDR; SOAR",SOC Team
+R-05,Privileged account compromise,4,5,20,Critical,"PIM; RBAC; Phishing-resistant MFA",Identity Security
+R-06,Sensitive customer data leakage,4,5,20,Critical,"Microsoft Purview DLP; Sensitivity labels",Data Governance
+R-07,Unmanaged devices and BYOD,4,4,16,High,"Intune; Device compliance; App protection",Endpoint Security
+R-08,Cloud workload compromise,4,4,16,High,"Defender for Cloud; Workload protection",Cloud Security
+R-09,Regulatory non-compliance,3,5,15,High,"Compliance mapping; Security assessments",Compliance Officer
+R-10,Inadequate recovery readiness,3,5,15,High,"Immutable backups; Recovery testing",Infrastructure Team
+R-11,Unauthorised internal access,3,4,12,High,"RBAC; Access reviews; Least privilege",Identity Security
+R-12,Unauthorised network access,3,4,12,High,"Network segmentation; Firewall; Secure access",Infrastructure Team
+
