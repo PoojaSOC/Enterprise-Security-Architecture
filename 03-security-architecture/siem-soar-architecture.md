@@ -116,9 +116,8 @@ Sensitive response actions should require appropriate approval and testing.
 
 The following diagram shows how security logs are collected, analysed and used for incident response.
 
-````mermaid
 ```mermaid
-    flowchart TD
+flowchart TD
     A[Microsoft Entra ID] --> E[Log Collection]
     B[Microsoft Defender XDR] --> E
     C[Azure Resources] --> E
@@ -139,7 +138,6 @@ The following diagram shows how security logs are collected, analysed and used f
 
     N --> O[Incident Resolution and Reporting]
 ```
-````
 
 ## 6. SOC Monitoring and Incident Response
 
