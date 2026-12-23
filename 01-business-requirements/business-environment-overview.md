@@ -123,33 +123,7 @@ The security architecture must consider the following constraints:
 
 The following diagram illustrates how the organisation's business requirements connect to the proposed security architecture.
 
-```mermaid
-flowchart TD
-    A["FinRetail Global - Business Requirements"]
-
-    A --> B["Identity Security"]
-    A --> C["Endpoint Security"]
-    A --> D["Cloud Security"]
-    A --> E["SOC Operations"]
-    A --> F["Data Protection"]
-    A --> G["Governance and Compliance"]
-
-    B --> B1["Entra ID, MFA, Conditional Access, PIM"]
-    C --> C1["Defender for Endpoint, EDR, ASR, Intune"]
-    D --> D1["Azure Security, CSPM, Workload Protection"]
-    E --> E1["Microsoft Sentinel, SIEM, SOAR, Incident Response"]
-    F --> F1["Purview, DLP, Encryption, Classification"]
-    G --> G1["Privacy Act, Essential Eight, ISO 27001, PCI DSS, GDPR"]
-
-    B1 --> H["Integrated Enterprise Security Architecture"]
-    C1 --> H
-    D1 --> H
-    E1 --> H
-    F1 --> H
-    G1 --> H
-
-    H --> I["Secure Business Operations"]
-```
+![FinRetail Global Business-to-Security Architecture](../08-screenshots-sanitised/business-to-security-architecture.png)
 
 ## 9. My Responsibilities
 
