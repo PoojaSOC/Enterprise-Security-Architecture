@@ -79,4 +79,53 @@ flowchart TD
 
 ### Example KQL Query
 
-The following query searches Microsoft Entra sign-in logs for failed sign-in attempts
+The following query searches Microsoft Entra sign-in logs for failed sign-in attempts.
+
+```kusto
+SigninLogs
+| where TimeGenerated > ago(24h)
+| where ResultType != "0"
+| summarize FailedAttempts = count() by UserPrincipalName, IPAddress
+| where FailedAttempts >= 5
+| order by FailedAttempts desc
+```
+
+**Simple explanation:**
+
+- `SigninLogs` – reads sign-in records.
+- `TimeGenerated` – checks activity from the last 24 hours.
+- `ResultType != "0"` – selects unsuccessful sign-ins.
+- `summarize` – counts failed attempts for each user and IP address.
+- `FailedAttempts >= 5` – displays users with five or more failures.
+- `order by` – shows the highest number of failures first.
+
+**Note:** This query requires the `SigninLogs` table to be available in Microsoft Sentinel. Five failed attempts are an investigation threshold, not proof of an attack.
+
+## 6. Threat Hunting Tools
+
+| Tool | Purpose |
+|---|---|
+| Microsoft Sentinel | Search and analyse security logs using KQL |
+| Microsoft Defender XDR | Investigate security incidents across Microsoft services |
+| Microsoft Defender for Endpoint | Investigate suspicious endpoint activity |
+| Microsoft Entra ID | Review user sign-ins and identity activity |
+| Defender for Cloud | Identify cloud security risks |
+
+## 7. Findings and Reporting
+
+After each hunt, the SOC analyst should document:
+
+- Hunting objective and hypothesis.
+- Data sources and time period examined.
+- Queries and investigation steps.
+- Suspicious activity identified, if any.
+- Incident escalation details, if required.
+- Recommendations to improve security monitoring.
+
+## 8. Implementation Status
+
+This document describes a proposed threat hunting approach for FinRetail Global.
+
+The KQL query is an example for investigation. Actual hunting activities, available log sources and results should be recorded separately when tested in the lab environment.
+
+**Conclusion:** Regular threat hunting helps FinRetail Global identify suspicious activity, improve detection capabilities and strengthen its overall security posture.
