@@ -1,230 +1,282 @@
-# Enterprise Security Risk Assessment
+# Enterprise Cybersecurity Risk Assessment
 
 **Organisation:** FinRetail Global Pty Ltd  
 **Project:** Enterprise Security Architecture Design  
-**Assessment Type:** Cybersecurity Risk Assessment  
+**Assessment Type:** Current-State Cybersecurity Risk Assessment  
 **Assessment Status:** Initial Assessment  
 
 ---
 
-## 1. Risk Assessment Methodology
+## 1. Assessment Objective
 
-This assessment uses a qualitative risk assessment approach to identify and prioritise cybersecurity risks affecting FinRetail Global.
+The purpose of this assessment is to identify, analyse and prioritise cybersecurity risks that could affect FinRetail Global's business operations, customer information, financial transactions and critical infrastructure.
 
-Each risk is evaluated using two factors:
+The assessment supports informed security decisions and helps the organisation prioritise security improvements within its approved cybersecurity budget of AUD $250,000.
 
-- **Likelihood:** How likely the risk is to happen.
-- **Impact:** How much damage the risk could cause to the organisation.
+The assessment also provides a foundation for the proposed enterprise security architecture.
 
-A risk score is calculated by multiplying likelihood by impact.
+## 2. Risk Assessment Methodology
+
+A qualitative risk assessment approach is used to evaluate the identified cybersecurity risks.
+
+Each risk is assessed using two factors:
+
+- **Likelihood:** How likely the risk is to occur.
+- **Impact:** How serious the consequences could be for the organisation.
+
+The overall risk score is calculated using:
 
 **Risk Score = Likelihood × Impact**
 
-The assessment uses a 1–5 scoring scale.
+Both factors are rated from 1 to 5.
 
-## 2. Risk Rating Criteria
+## 3. Risk Rating Criteria
 
-### 2.1 Likelihood Scale
-
-| Score | Rating | Description |
-|---|---|---|
-| 1 | Rare | Very unlikely to happen |
-| 2 | Unlikely | Could happen, but not expected |
-| 3 | Possible | May happen under certain conditions |
-| 4 | Likely | Expected to happen |
-| 5 | Almost Certain | Very likely to happen |
-
-### 2.2 Impact Scale
+### 3.1 Likelihood
 
 | Score | Rating | Description |
 |---|---|---|
-| 1 | Insignificant | Very small business impact |
-| 2 | Minor | Limited disruption |
-| 3 | Moderate | Noticeable business disruption |
-| 4 | Major | Significant financial or operational impact |
-| 5 | Severe | Serious business, financial or data impact |
+| 1 | Rare | Very unlikely to occur |
+| 2 | Unlikely | Not expected, but possible |
+| 3 | Possible | May occur under certain conditions |
+| 4 | Likely | Expected to occur |
+| 5 | Almost Certain | Very likely to occur |
 
-### 2.3 Risk Classification
+### 3.2 Impact
 
-| Risk Score | Risk Level |
+| Score | Rating | Description |
+|---|---|---|
+| 1 | Insignificant | Very limited business impact |
+| 2 | Minor | Small operational disruption |
+| 3 | Moderate | Noticeable business impact |
+| 4 | Major | Significant financial or operational damage |
+| 5 | Severe | Serious financial, regulatory or business consequences |
+
+### 3.3 Risk Severity
+
+| Risk Score | Severity |
 |---|---|
-| 1–4 | Low |
-| 5–9 | Medium |
-| 10–16 | High |
 | 17–25 | Critical |
+| 10–16 | High |
+| 5–9 | Moderate |
+| 1–4 | Low |
 
-## 3. Initial Security Risk Register
+## 4. Existing Security Controls and Gaps
 
-The following risks are based on the security weaknesses and incidents identified in the FinRetail Global case study.
+The following table summarises the security weaknesses relevant to this assessment.
 
-| ID | Identified Risk | Likelihood | Impact | Score | Risk Level |
+| Security Area | Existing Security State | Identified Gap |
+|---|---|---|
+| Identity | MFA for administrators | Standard users do not have enforced MFA |
+| Endpoint | Microsoft Defender Antivirus | No EDR or centralised endpoint monitoring |
+| Cloud | Azure Security Center Basic | No CSPM or workload protection |
+| SOC | Basic log collection | No SIEM or SOAR |
+| Data Protection | Daily backups | No DLP or data classification |
+| BYOD | Personal mobile devices allowed | No formal BYOD policy |
+
+These weaknesses increase the organisation's exposure to identity attacks, ransomware, data breaches and delayed threat detection.
+
+## 5. Enterprise Cybersecurity Risk Register
+
+The following register identifies 12 key cybersecurity risks based on the case study.
+
+| ID | Security Risk | Likelihood | Impact | Score | Severity |
 |---|---|---:|---:|---:|---|
-| R01 | Phishing and unauthorised mailbox access | 5 | 4 | 20 | Critical |
-| R02 | Public exposure of sensitive cloud data | 4 | 5 | 20 | Critical |
-| R03 | Ransomware affecting endpoints and servers | 4 | 5 | 20 | Critical |
-| R04 | Unauthorised access due to weak user authentication | 4 | 4 | 16 | High |
-| R05 | Lack of centralised security monitoring | 4 | 4 | 16 | High |
-| R06 | Sensitive data leakage due to missing DLP and classification | 3 | 5 | 15 | High |
-| R07 | Unmanaged personal mobile devices | 3 | 3 | 9 | Medium |
+| R-01 | Phishing and credential compromise | 5 | 5 | 25 | Critical |
+| R-02 | Ransomware infection | 5 | 5 | 25 | Critical |
+| R-03 | Azure storage data exposure | 4 | 5 | 20 | Critical |
+| R-04 | Delayed threat detection | 5 | 4 | 20 | Critical |
+| R-05 | Privileged account compromise | 4 | 5 | 20 | Critical |
+| R-06 | Sensitive customer data leakage | 4 | 5 | 20 | Critical |
+| R-07 | Unmanaged devices and BYOD | 4 | 4 | 16 | High |
+| R-08 | Cloud workload compromise | 4 | 4 | 16 | High |
+| R-09 | Regulatory non-compliance | 3 | 5 | 15 | High |
+| R-10 | Inadequate recovery readiness | 3 | 5 | 15 | High |
+| R-11 | Unauthorised internal access | 3 | 4 | 12 | High |
+| R-12 | Unauthorised network access | 3 | 4 | 12 | High |
 
-*Note: These are initial analyst-assigned scores based on the case study, not measured incident probabilities. They should be reviewed as more evidence becomes available.*
+*Note: Likelihood and impact scores are initial analyst-assigned estimates based on the available case study information. They are not measured probabilities.*
 
-## 4. Risk Analysis and Recommended Treatment
+## 6. Risk Evidence and Justification
 
-### R01 – Phishing and Mailbox Compromise
+This section explains the reasoning behind selected risk ratings.
 
-**Risk:** Employees may be tricked into providing their login credentials through fraudulent emails and websites.
+### R-01: Phishing and Credential Compromise
 
-**Case study evidence:** A finance officer entered credentials into a fake Microsoft 365 login page. Attackers accessed the mailbox, created forwarding rules and viewed sensitive invoices.
+**Evidence:** A finance officer entered login credentials into a fake Microsoft 365 login page. Attackers accessed the mailbox and created forwarding rules.
 
-**Potential impact:** Financial loss, exposure of business information and unauthorised access to communications.
+**Likelihood:** 5 – Almost Certain.
 
-**Recommended controls:**
-- Enforce MFA for all users.
-- Implement Conditional Access policies.
-- Configure Microsoft Defender for Office 365 protections.
-- Provide regular phishing awareness training.
-- Monitor suspicious mailbox forwarding rules and sign-in activity.
+**Impact:** 5 – Severe.
 
-### R02 – Cloud Data Exposure
+**Reason:** A phishing incident has already occurred, and MFA is not enforced for standard users.
 
-**Risk:** Incorrect cloud storage permissions or configurations may expose sensitive information to the public.
+### R-02: Ransomware Infection
 
-**Case study evidence:** An Azure Storage Account was publicly exposed for 12 days, with approximately 120,000 records exposed.
+**Evidence:** A ransomware attack affected 35 employee laptops and one file server. Recovery took four days.
 
-**Potential impact:** Data exposure, privacy concerns, regulatory consequences and reputational damage.
+**Likelihood:** 5 – Almost Certain.
 
-**Recommended controls:**
-- Disable public access unless specifically approved.
-- Apply least-privilege access permissions.
-- Implement Microsoft Defender for Cloud recommendations.
-- Monitor cloud configuration changes.
-- Use regular cloud security assessments.
+**Impact:** 5 – Severe.
 
-### R03 – Ransomware Attack
+**Reason:** The organisation has already experienced a ransomware incident and lacks EDR and centralised endpoint monitoring.
 
-**Risk:** Malicious software may encrypt business files and disrupt employee devices and servers.
+### R-03: Azure Storage Data Exposure
 
-**Case study evidence:** A ransomware incident affected 35 employee laptops and one file server. Recovery took four days, with a reported business impact of AUD $250,000.
+**Evidence:** An Azure Storage Account was publicly exposed for 12 days, with approximately 120,000 records exposed.
 
-**Potential impact:** Business interruption, financial loss and loss of access to important information.
+**Likelihood:** 4 – Likely.
 
-**Recommended controls:**
-- Deploy Microsoft Defender for Endpoint.
-- Configure endpoint detection and response.
-- Implement Attack Surface Reduction rules.
-- Maintain tested and protected backups.
-- Monitor suspicious endpoint activity.
+**Impact:** 5 – Severe.
 
-### R04 – Weak Identity Protection
+**Reason:** The incident demonstrates the consequences of incorrect cloud storage configurations and insufficient monitoring.
 
-**Risk:** Standard user accounts may be compromised because MFA is not enforced for all users.
+### R-04: Delayed Threat Detection
 
-**Existing weakness:** MFA is enabled for administrators, but not enforced for standard users. Conditional Access and Privileged Identity Management are not implemented.
+**Evidence:** The organisation currently has basic log collection but no SIEM or SOAR.
 
-**Recommended controls:**
-- Enforce MFA across user accounts.
-- Configure Conditional Access.
-- Implement Privileged Identity Management.
-- Review privileged account permissions regularly.
+**Likelihood:** 5 – Almost Certain.
 
-### R05 – Limited Security Monitoring
+**Impact:** 4 – Major.
 
-**Risk:** Security threats may remain undetected because the organisation does not have a centralised SIEM or SOAR solution.
+**Reason:** Without centralised security monitoring, suspicious activities may not be identified and investigated quickly.
 
-**Existing weakness:** The organisation currently has basic log collection but no SIEM, SOAR or formal threat hunting process.
+### R-05: Privileged Account Compromise
 
-**Recommended controls:**
-- Implement Microsoft Sentinel.
-- Centralise security logs.
-- Configure detection rules and alerts.
-- Develop incident response playbooks.
-- Establish a regular threat hunting process.
+**Evidence:** Privileged access management is not implemented, and the organisation does not have a formal PIM solution.
 
-### R06 – Sensitive Data Leakage
+**Likelihood:** 4 – Likely.
 
-**Risk:** Sensitive customer and financial information may be shared, accessed or transferred without appropriate protection.
+**Impact:** 5 – Severe.
 
-**Existing weakness:** No formal DLP, data classification or information protection labels are in place.
+**Reason:** Compromised privileged accounts could provide attackers with extensive access to business systems.
 
-**Recommended controls:**
-- Implement Microsoft Purview Information Protection.
-- Introduce data classification.
-- Configure Data Loss Prevention policies.
-- Apply appropriate access restrictions.
-- Monitor sensitive data sharing.
+### R-06: Sensitive Customer Data Leakage
 
-### R07 – Unmanaged Personal Mobile Devices
+**Evidence:** The organisation stores customer and financial information but does not have formal DLP or data classification controls.
 
-**Risk:** Personal mobile devices may access company information without consistent security controls.
+**Likelihood:** 4 – Likely.
 
-**Existing weakness:** Personal mobile phones are allowed, but there is no formal BYOD policy.
+**Impact:** 5 – Severe.
 
-**Recommended controls:**
-- Develop a formal BYOD policy.
-- Introduce Microsoft Intune device management.
-- Apply appropriate device compliance requirements.
-- Restrict access from non-compliant devices.
+**Reason:** Sensitive information could be shared or accessed without appropriate protection.
+
+*The remaining risk scores are initial assessments based on the identified technology and control gaps. They should be validated through further technical reviews.*
+
+## 7. Risk Prioritisation
+
+The risk register identifies six Critical risks and six High risks.
+
+The following priorities are recommended:
+
+| Priority | Risk IDs | Focus Area |
+|---|---|---|
+| Immediate | R-01, R-02, R-03 | Phishing, ransomware and cloud data exposure |
+| High | R-04, R-05, R-06 | Detection, privileged access and data protection |
+| Planned | R-07, R-08, R-09, R-10 | Device security, cloud workloads, compliance and recovery |
+| Planned | R-11, R-12 | Internal access and network security |
+
+Critical risks should receive immediate management attention. High risks should be addressed through the security architecture and implementation roadmap.
+
+## 8. Proposed Risk Treatment Plan
+
+The following controls are recommended to reduce the identified risks.
+
+| Risk ID | Recommended Security Controls | Proposed Risk Owner |
+|---|---|---|
+| R-01 | MFA, Conditional Access, Defender for Office 365 | Identity and Email Security |
+| R-02 | Defender for Endpoint, ASR, protected backups | Endpoint Security |
+| R-03 | Azure Policy, CSPM, private endpoints | Cloud Security |
+| R-04 | Microsoft Sentinel, Defender XDR, SOAR | SOC Team |
+| R-05 | PIM, RBAC, phishing-resistant MFA | Identity Security |
+| R-06 | Microsoft Purview DLP, sensitivity labels | Data Governance |
+| R-07 | Intune, device compliance, app protection | Endpoint Security |
+| R-08 | Defender for Cloud, workload protection | Cloud Security |
+| R-09 | Compliance mapping and security assessments | Compliance Officer |
+| R-10 | Immutable backups and recovery testing | Infrastructure Team |
+| R-11 | RBAC, access reviews and least privilege | Identity Security |
+| R-12 | Network segmentation, firewall and secure access | Infrastructure Team |
+
+*Risk owners are proposed functional responsibilities and should be formally assigned by management.*
+
+## 9. Risk Treatment Timeline
+
+A phased approach is recommended to help the organisation manage security improvements.
+
+| Timeframe | Recommended Activities |
+|---|---|
+| Immediate – 0 to 30 days | Enforce MFA, review privileged accounts, restrict public cloud access and review backup protection |
+| Short Term – 31 to 60 days | Introduce endpoint protection improvements, configure Conditional Access and improve security monitoring |
+| Medium Term – 61 to 90 days | Implement data protection policies, strengthen cloud workload security and conduct recovery testing |
+| Ongoing | Review security risks, monitor alerts, perform access reviews and assess compliance |
+
+The proposed timeline is a planning recommendation. Actual delivery will depend on available resources, licensing and management approval.
+
+## 10. Residual Risk Assessment
+
+Residual risk is the level of risk that remains after security controls have been implemented.
+
+Security controls can reduce the likelihood or impact of a threat, but they cannot always eliminate the risk completely.
+
+| Risk ID | Planned Security Controls | Target Residual Risk |
+|---|---|---|
+| R-01 | MFA, Conditional Access and email protection | Medium |
+| R-02 | EDR, ASR and protected backups | Medium |
+| R-03 | Cloud access restrictions and monitoring | Medium |
+| R-04 | SIEM, detection rules and incident response | Medium |
+| R-05 | PIM and privileged access controls | Medium |
+| R-06 | DLP and data classification | Medium |
+| R-07 | Intune and device compliance | Low |
+| R-08 | Cloud workload protection | Medium |
+| R-09 | Compliance assessments | Medium |
+| R-10 | Immutable backups and recovery testing | Medium |
+| R-11 | RBAC and access reviews | Low |
+| R-12 | Network segmentation and firewall controls | Low |
+
+*These are target ratings, not verified outcomes. Residual risks must be reassessed after the controls have been implemented and tested.*
+
+## 11. Risk Acceptance and Management Approval
+
+Some risks may remain even after security controls are introduced.
+
+Any risk that cannot be fully mitigated should be documented and reviewed by the appropriate risk owner.
+
+Management should consider:
+
+- The potential business impact.
+- The cost of additional security controls.
+- Regulatory and contractual obligations.
+- The organisation's acceptable risk level.
+- Whether the remaining risk should be accepted or further reduced.
+
+Risk acceptance should be formally documented and approved by authorised management.
+
+## 12. Assessment Summary
+
+The assessment identified 12 cybersecurity risks affecting FinRetail Global.
+
+**Risk distribution:**
+
+| Severity | Number of Risks |
+|---|---:|
+| Critical | 6 |
+| High | 6 |
+| Moderate | 0 |
+| Low | 0 |
+| **Total** | **12** |
+
+The most urgent areas requiring attention are:
+
+1. Phishing and identity protection.
+2. Ransomware and endpoint security.
+3. Cloud storage configuration.
+4. Centralised security monitoring.
+5. Privileged access management.
+6. Sensitive data protection.
+
+The assessment provides a risk-based foundation for the next stage of the project: designing an enterprise security architecture that addresses these identified weaknesses.
 
 ---
 
-## 5. Risk Prioritisation
-
-Based on the initial assessment, the following risks require the highest attention:
-
-| Priority | Risk ID | Risk | Reason |
-|---|---|---|---|
-| 1 | R01 | Phishing and mailbox compromise | A real incident has already occurred |
-| 2 | R02 | Cloud data exposure | Sensitive information was publicly exposed |
-| 3 | R03 | Ransomware | Previous incident caused significant business disruption |
-| 4 | R04 | Weak identity protection | Standard users do not have enforced MFA |
-| 5 | R05 | Limited security monitoring | Threat detection and investigation capabilities are limited |
-
-The three Critical risks should receive immediate attention. High risks should also be addressed through the security architecture and implementation roadmap.
-
-## 6. Risk Treatment Strategy
-
-The organisation should use the following risk treatment approaches:
-
-| Treatment | Meaning | Example |
-|---|---|---|
-| Mitigate | Reduce the likelihood or impact | Introduce MFA and endpoint protection |
-| Avoid | Stop the risky activity | Disable unnecessary public storage access |
-| Transfer | Shift some financial risk to another party | Appropriate cyber insurance |
-| Accept | Formally acknowledge a remaining risk | Accept a low-level risk with management approval |
-
-The preferred approach for the major risks identified in this assessment is **risk mitigation** through improved security controls.
-
-## 7. Residual Risk Assessment
-
-Residual risk is the risk that remains after security controls have been implemented.
-
-For example, MFA can reduce the risk of account compromise, but it cannot remove every phishing threat. Similarly, endpoint protection can reduce ransomware risk, but ongoing monitoring and recovery planning are still required.
-
-Residual risk should be reassessed after controls are implemented and tested.
-
-| Risk ID | Planned Control | Expected Residual Risk |
-|---|---|---|
-| R01 | MFA, Conditional Access and email protection | Medium |
-| R02 | Cloud access restrictions and configuration monitoring | Medium |
-| R03 | EDR, ASR rules and protected backups | Medium |
-| R04 | MFA and privileged access management | Low |
-| R05 | SIEM and incident response playbooks | Medium |
-| R06 | DLP and data classification | Medium |
-| R07 | BYOD policy and device management | Medium |
-
-*These are target ratings for planning purposes, not verified results. They must be reassessed after implementation and validation.*
-
-## 8. Assessment Conclusion
-
-The assessment identifies significant cybersecurity risks across identity, cloud security, endpoint protection, data protection and security monitoring.
-
-Previous incidents demonstrate that some of these risks have already affected the organisation.
-
-The recommended treatments will provide a foundation for improving the organisation's security posture. The next stage of the project will use these findings to design an enterprise security architecture that addresses the highest-priority risks.
-
----
-
-**Document:** Enterprise Security Risk Assessment  
-**Project:** FinRetail Global Enterprise Security Architecture  
-**Assessment:** Initial Risk Review
+**Document Status:** Initial Current-State Risk Assessment  
+**Next Stage:** Enterprise Security Architecture Design
