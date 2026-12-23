@@ -119,31 +119,29 @@ The security architecture must consider the following constraints:
 - Protect customer information and financial transactions.
 - Introduce security controls in phases to reduce implementation risks.
 
----
-
 ## 8. Business-to-Security Architecture
 
 The following diagram illustrates how the organisation's business requirements connect to the proposed security architecture.
 
 ```mermaid
 flowchart TD
-    A["FinRetail Global<br/>Business Requirements"]
+    A["FinRetail Global - Business Requirements"]
 
     A --> B["Identity Security"]
     A --> C["Endpoint Security"]
     A --> D["Cloud Security"]
     A --> E["SOC Operations"]
     A --> F["Data Protection"]
-    A --> G["Governance & Compliance"]
+    A --> G["Governance and Compliance"]
 
-    B --> B1["Entra ID, MFA,<br/>Conditional Access, PIM"]
-    C --> C1["Defender for Endpoint,<br/>EDR, ASR, Intune"]
-    D --> D1["Azure Security,<br/>CSPM, Workload Protection"]
-    E --> E1["Microsoft Sentinel,<br/>SIEM, SOAR, Incident Response"]
-    F --> F1["Purview, DLP,<br/>Encryption, Classification"]
-    G --> G1["Privacy Act, Essential Eight,<br/>ISO 27001, PCI DSS, GDPR"]
+    B --> B1["Entra ID, MFA, Conditional Access, PIM"]
+    C --> C1["Defender for Endpoint, EDR, ASR, Intune"]
+    D --> D1["Azure Security, CSPM, Workload Protection"]
+    E --> E1["Microsoft Sentinel, SIEM, SOAR, Incident Response"]
+    F --> F1["Purview, DLP, Encryption, Classification"]
+    G --> G1["Privacy Act, Essential Eight, ISO 27001, PCI DSS, GDPR"]
 
-    B1 --> H["Integrated Enterprise<br/>Security Architecture"]
+    B1 --> H["Integrated Enterprise Security Architecture"]
     C1 --> H
     D1 --> H
     E1 --> H
@@ -151,6 +149,7 @@ flowchart TD
     G1 --> H
 
     H --> I["Secure Business Operations"]
+
 
 ## 9. My Responsibilities
 
