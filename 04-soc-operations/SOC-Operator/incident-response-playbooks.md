@@ -122,7 +122,33 @@ For each incident, the SOC analyst should record:
 
 Evidence must be securely preserved. Sensitive information must be removed before screenshots or reports are published in the GitHub portfolio.
 
-## 7. Automation and Approval
+## 7. Incident Escalation
+
+Incidents must be escalated to the appropriate team depending on their type and business impact.
+
+| Incident Type | Escalation |
+|---|---|
+| Phishing and account compromise | Identity Administrator and Security Manager |
+| Ransomware | Security Manager and Infrastructure Team |
+| Azure storage exposure | Cloud Engineer and Compliance Officer |
+| Potential customer data breach | Compliance Officer and Management |
+| Critical business disruption | Executive Management |
+
+The SOC analyst must record the escalation details and keep the relevant teams informed.
+
+## 8. Proposed SOAR Automation
+
+Microsoft Sentinel and Logic Apps could support the following response activities:
+
+| Incident | Proposed Automation |
+|---|---|
+| Phishing | Notify the SOC analyst and enrich the incident with affected user details. |
+| Ransomware | Retrieve affected device information and notify the Security Manager. |
+| Azure storage exposure | Identify the affected storage resource and notify its owner. |
+
+High-impact containment and remediation actions must receive appropriate approval before execution.
+
+## 9. Automation and Approval
 
 Microsoft Sentinel and Defender XDR can support incident investigation and response automation.
 
@@ -135,7 +161,7 @@ Examples include:
 
 High-impact actions, such as isolating critical production systems or disabling important accounts, must follow authorised approval procedures.
 
-## 8. Implementation Status
+## 10. Implementation Status
 
 These playbooks represent proposed incident response procedures for FinRetail Global.
 
