@@ -13,7 +13,38 @@ This document identifies the major milestones and expected deliverables for FinR
 
 It provides a way to monitor progress, assign responsibilities and confirm that each stage of the project has been completed.
 
-## 2. Project Milestones
+## 2. Proposed Implementation Timeline
+
+The following timeline illustrates the planned sequence and overlap of cybersecurity workstreams over 12 months.
+
+
+```mermaid
+gantt
+    title FinRetail Global - Cybersecurity Transformation
+    dateFormat YYYY-MM-DD
+    axisFormat %b
+
+    section Planning
+    Governance and Risk Review :a1, 2027-01-01, 2M
+    Licensing and Procurement :a2, 2027-02-01, 2M
+
+    section Security Protection
+    Identity and Email Security :b1, 2027-01-01, 3M
+    Endpoint Security :b2, 2027-02-01, 4M
+    Cloud and Network Security :b3, 2027-03-01, 5M
+    Data Protection and Recovery :b4, 2027-04-01, 5M
+
+    section Security Operations
+    SOC and Sentinel Foundations :c1, 2027-03-01, 3M
+    Automation and Threat Hunting :c2, 2027-06-01, 5M
+
+    section Assurance
+    Security Validation :d1, 2027-09-01, 3M
+    Training and Operational Handover :d2, 2027-11-01, 2M
+```
+
+
+## 3. Project Milestones
 
 | Milestone | Timeline | Main Activities | Expected Result |
 |---|---|---|---|
@@ -27,7 +58,7 @@ It provides a way to monitor progress, assign responsibilities and confirm that 
 | M8 – Compliance Review | Month 11 | Review security controls against relevant requirements | Compliance gaps identified |
 | M9 – Project Closure | Month 12 | Review results and prepare future recommendations | Final project report completed |
 
-## 3. Key Project Deliverables
+## 4. Key Project Deliverables
 
 | Deliverable | Description | Evidence |
 |---|---|---|
@@ -41,7 +72,7 @@ It provides a way to monitor progress, assign responsibilities and confirm that 
 | Security validation | Review whether planned controls work as expected | Test results and screenshots |
 | Final project report | Summarise project outcomes and future improvements | Final report |
 
-## 4. Responsibility and Ownership
+## 5. Responsibility and Ownership
 
 The following responsibilities are proposed for the project.
 
@@ -54,7 +85,7 @@ The following responsibilities are proposed for the project.
 | IT Team | Endpoint, infrastructure and deployment support |
 | Senior Management | Budget approval and business decisions |
 
-## 5. Project Monitoring
+## 6. Project Monitoring
 
 Project progress should be reviewed regularly.
 
@@ -67,7 +98,7 @@ The project team should:
 - Maintain evidence for completed activities.
 - Report significant issues to the Security Manager.
 
-## 6. Project Completion Criteria
+## 7. Project Completion Criteria
 
 The project can be considered ready for closure when:
 
@@ -78,7 +109,7 @@ The project can be considered ready for closure when:
 5. Budget expenditure has been reviewed.
 6. Management has received the final project report.
 
-## 7. Expected Project Outcomes
+## 8. Expected Project Outcomes
 
 The project is expected to provide:
 
@@ -89,7 +120,7 @@ The project is expected to provide:
 - Stronger customer data protection.
 - Better security governance and compliance visibility.
 
-## 8. Project Status
+## 9. Project Status
 
 This document describes proposed milestones and deliverables.
 
