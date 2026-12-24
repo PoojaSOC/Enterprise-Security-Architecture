@@ -68,10 +68,11 @@ The following links provide direct access to selected screenshots demonstrating 
 | Conditional Access | [View Screenshot – Conditional Access Validation](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security/blob/main/screenshots-sanitised/28-Conditional-Access-Validation.png) |
 | Identity Audit and Monitoring | [View Screenshot – Microsoft Entra Audit Logs](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security/blob/main/screenshots-sanitised/31-Microsoft-Entra-Audit-Logs-Validation.png) |
 | Privileged Role Management | [View Screenshot – PIM Active Assignments](https://github.com/PoojaSOC/Privileged-Access-Management-Portfolio/blob/main/screenshots-sanitised/02B-PIM-Active-Assignments.png) |
-| Just-in-Time Privileged Access | [View Screenshot – PIM Activation Success](https://github.com/PoojaSOC/Privileged-Access-Management-Portfolio/blob/main/screenshots-sanitised/12-Sarah-PIM-Activation-Success.webp) |
 | Privileged Access Deactivation | [View Screenshot – Sarah No Active Administrator Assignment](https://github.com/PoojaSOC/Privileged-Access-Management-Portfolio/blob/main/screenshots-sanitised/15-Sarah-No-Active-Administrator-Assignment.webp) |
 | Endpoint Protection Validation | [View Screenshot – Defender Antivirus Protection Validation](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint/blob/main/Scenario-2-Endpoint-Protection/screenshots-sanitised/03-MDE-Antivirus-Protection-Validation.png) |
 | Attack Surface Reduction | [View Screenshot – ASR Audit Events](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint/blob/main/Scenario-2-Endpoint-Protection/screenshots-sanitised/07-06-ASR-Audit-Events.png) |
+| Just-in-Time Privileged Access | [View Screenshot – Sarah PIM Activation Success](https://github.com/PoojaSOC/Privileged-Access-Management-Portfolio/blob/main/screenshots-sanitised/12-Sarah-PIM-Activation-Success.png) |
+| Endpoint Security Validation | [View Screenshot – ASR Audit Events](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint/blob/main/Scenario-2-Endpoint-Protection/screenshots-sanitised/07-06-ASR-Audit-Events.png) |
 
 **Explore the complete projects:**
 | Security Capability | Practical Evidence |
