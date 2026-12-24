@@ -2,102 +2,92 @@
 
 ## 1. Introduction
 
-The purpose of this document is to identify security gaps in FinRetail Global's current IT environment.
+This document identifies security gaps in FinRetail Global's current IT environment.
 
-The analysis is based on the business case study, identified security incidents and existing security controls. It also recommends improvements to reduce cybersecurity risks and protect company systems and customer information.
+The analysis is based on the business case study, previous security incidents and existing security controls. It recommends improvements to reduce cybersecurity risks and protect company systems and customer information.
 
 ## 2. Identity and Access Management Gaps
 
-### Identified gaps
+**Identified gaps**
+- MFA is enabled for administrators but not all standard users.
+- Conditional Access is not implemented.
+- Privileged Identity Management (PIM) is not implemented.
+- User permissions and access governance require improvement.
 
-- Multi-Factor Authentication (MFA) is enabled for administrators but not all standard users.
-- Conditional Access policies are not implemented.
-- Privileged Identity Management (PIM) is not available.
-- User access and permissions require stronger governance.
+**Business impact**
 
-### Business impact
+Stolen passwords or phishing attacks could allow unauthorised access to employee accounts. Weak privileged access controls could increase the impact of a compromised account.
 
-Without these controls, attackers may gain access to employee accounts through stolen passwords or phishing attacks. Excessive administrative permissions may also increase the impact of a compromised account.
-
-### Recommended security improvements
-
-- Enable MFA for all employees.
-- Implement Conditional Access policies.
-- Introduce Privileged Identity Management (PIM).
-- Apply Role-Based Access Control (RBAC).
-- Review user access and administrative permissions regularly.
+**Recommended improvements**
+- Enforce MFA for all users.
+- Implement Conditional Access.
+- Introduce PIM and Role-Based Access Control (RBAC).
+- Regularly review user and administrator permissions.
 
 **Related risks:** R-01, R-05, R-11
 
 ## 3. Endpoint Security Gaps
 
-### Identified gaps
-
+**Identified gaps**
 - Microsoft Defender Antivirus is available.
 - Endpoint Detection and Response (EDR) is not implemented.
-- Centralised endpoint monitoring is not available.
+- Centralised endpoint monitoring is unavailable.
 - Device compliance controls are not implemented.
 
-### Business impact
+**Business impact**
 
-Basic antivirus protection may not provide enough visibility into advanced attacks. The previous ransomware incident affected 35 employee laptops and one file server, causing four days of recovery and approximately AUD $250,000 in business impact.
+Basic antivirus protection does not provide the same detection and investigation capabilities as EDR. The previous ransomware incident affected 35 laptops and one file server, causing four days of recovery and approximately AUD $250,000 in business impact.
 
-### Recommended security improvements
-
+**Recommended improvements**
 - Deploy Microsoft Defender for Endpoint.
-- Configure Endpoint Detection and Response (EDR).
-- Implement Attack Surface Reduction (ASR) rules.
-- Apply regular security updates and patch management.
-- Introduce device compliance policies using Microsoft Intune.
-- Monitor endpoint alerts centrally.
+- Configure EDR and Attack Surface Reduction (ASR) rules.
+- Improve patch management.
+- Introduce Microsoft Intune device compliance policies.
+- Monitor endpoint security alerts centrally.
 
 **Related risks:** R-02, R-04, R-07
 
 ## 4. Cloud Security Gaps
 
-### Identified gaps
-
-- The company uses Azure Security Center Basic.
+**Identified gaps**
+- The case study records Azure Security Center Basic as an existing control.
 - Cloud Security Posture Management (CSPM) is not implemented.
-- Cloud workload protection is not available.
-- Stronger cloud configuration governance is required.
+- Cloud workload protection is unavailable.
+- Cloud configuration governance requires improvement.
 
-### Business impact
+**Business impact**
 
-Incorrect cloud configurations may expose sensitive company information to unauthorised users. In the previous incident, an Azure Storage account was publicly accessible for 12 days, exposing approximately 120,000 records.
+Incorrect cloud configurations may expose sensitive information. A previous incident involved an Azure Storage Account being publicly accessible for 12 days, exposing approximately 120,000 records.
 
-### Recommended security improvements
-
-- Implement Microsoft Defender for Cloud.
-- Introduce Cloud Security Posture Management (CSPM).
-- Configure Azure Policy to enforce secure settings.
-- Restrict public access to Azure Storage.
+**Recommended improvements**
+- Review and implement appropriate Microsoft Defender for Cloud capabilities.
+- Introduce CSPM and Azure Policy.
+- Restrict unnecessary public access to Azure Storage.
 - Use private endpoints where appropriate.
 - Apply RBAC and least-privilege access.
 - Monitor cloud configurations and security alerts.
 
 **Related risks:** R-03, R-08
 
+*Note: Azure Security Center is now called Microsoft Defender for Cloud. Existing licensing and available features require validation.*
+
 ## 5. Security Monitoring and SOC Gaps
 
-### Identified gaps
+**Identified gaps**
+- Only basic log collection is available.
+- No centralised SIEM platform is implemented.
+- SOAR capabilities are unavailable.
+- Formal threat hunting is not established.
 
-- The company currently has basic log collection.
-- A centralised SIEM platform is not implemented.
-- Security Orchestration, Automation and Response (SOAR) is not available.
-- Formal threat hunting capabilities are not established.
-- Security events need better correlation and investigation.
+**Business impact**
 
-### Business impact
+Without centralised monitoring, suspicious activity may remain undetected for longer, increasing the risk of data theft and business disruption.
 
-Without centralised monitoring, suspicious activities may remain undetected for longer. This can give attackers more time to access systems, steal information or disrupt business operations.
-
-### Recommended security improvements
-
-- Implement Microsoft Sentinel as the central SIEM platform.
+**Recommended improvements**
+- Implement Microsoft Sentinel as the central SIEM.
 - Integrate Microsoft Defender XDR.
 - Collect logs from endpoints, identities, Microsoft 365 and Azure.
-- Configure analytics rules and security alerts.
+- Configure security alerts and analytics rules.
 - Develop incident response playbooks.
 - Introduce threat hunting activities.
 
@@ -105,101 +95,93 @@ Without centralised monitoring, suspicious activities may remain undetected for 
 
 ## 6. Data Protection and Information Security Gaps
 
-### Identified gaps
-
+**Identified gaps**
 - Daily backups are available.
 - Data Loss Prevention (DLP) is not implemented.
-- Information classification is not established.
-- Sensitivity labels are not implemented.
-- Stronger data protection and access monitoring are required.
+- Formal data classification and sensitivity labels are missing.
+- Backup protection and recovery testing require further assessment.
 
-### Business impact
+**Business impact**
 
-Sensitive customer information, financial reports and internal documents may be exposed or shared without proper authorisation. This could result in financial loss, regulatory issues and damage to customer trust.
+Customer records, financial reports and internal documents may be exposed or shared without appropriate protection. This could cause financial loss, regulatory issues and damage to customer trust.
 
-### Recommended security improvements
-
-- Implement Microsoft Purview Data Loss Prevention.
-- Introduce information classification.
-- Configure sensitivity labels.
+**Recommended improvements**
+- Implement Microsoft Purview DLP.
+- Introduce data classification and sensitivity labels.
 - Apply appropriate access restrictions.
 - Monitor sensitive data access and sharing.
-- Test backup restoration and document recovery procedures.
+- Protect backups and regularly test recovery procedures.
 
 **Related risks:** R-06, R-10
 
 ## 7. Network Security and Remote Access Gaps
 
-### Identified gaps
+**Identified gaps**
+- Network segmentation and remote access controls require further assessment.
+- Network access controls are not sufficiently documented.
+- Personal mobile devices are permitted without a formal BYOD policy.
 
-- The case study does not provide enough information about network segmentation and remote access security.
-- Network access controls require further assessment.
-- Personal mobile phones are permitted, but a formal BYOD security policy is not available.
+**Business impact**
 
-### Business impact
+Weak network and remote access controls could allow attackers or compromised devices to access internal systems and sensitive information.
 
-If network and remote access controls are insufficient, an attacker or compromised device may gain access to internal systems and sensitive information.
-
-### Recommended security improvements
-
+**Recommended improvements**
 - Review firewall rules and network access controls.
 - Implement network segmentation where appropriate.
-- Introduce secure remote access policies.
-- Implement Microsoft Intune device compliance.
-- Establish a formal Bring Your Own Device (BYOD) policy.
-- Review access from personal and unmanaged devices.
+- Establish secure remote access policies.
+- Introduce a formal BYOD policy.
+- Apply Intune device compliance and review access from unmanaged devices.
 
 **Related risks:** R-07, R-11, R-12
 
 ## 8. Compliance and Governance Gaps
 
-### Identified gaps
+**Identified gaps**
+- Security governance and control monitoring require improvement.
+- Formal compliance assessments and evidence management need to be established.
+- Applicable regulatory and security requirements require ongoing review.
 
-FinRetail Global must consider several regulatory and security frameworks:
-
+**Relevant frameworks to consider**
 - Australian Privacy Act
-- Essential Eight
-- ISO 27001
-- PCI-DSS
+- ASD Essential Eight
+- ISO/IEC 27001
+- PCI DSS
 - GDPR
 
-The identified security gaps show that stronger security governance, control monitoring and compliance assessments are required.
+**Business impact**
 
-### Business impact
+Weak security governance may increase the risk of regulatory non-compliance, financial penalties and reputational damage.
 
-Weak security controls may increase the risk of regulatory non-compliance, financial penalties and reputational damage.
-
-### Recommended security improvements
-
-- Map security controls against relevant frameworks.
+**Recommended improvements**
+- Map security controls against applicable frameworks.
 - Conduct regular security assessments.
 - Maintain security policies and procedures.
-- Review security risks regularly.
+- Review cybersecurity risks regularly.
 - Document security exceptions and management approvals.
-- Maintain evidence of implemented security controls.
+- Maintain evidence of security controls.
 
 **Related risks:** R-09
+
+*Note: The applicability of PCI DSS and GDPR, and the organisation's obligations under the Australian Privacy Act, must be confirmed against its actual business activities and data-processing scope.*
 
 ## 9. Security Gap Summary
 
 | Security Area | Main Gap | Recommended Solution | Related Risks |
 |---|---|---|---|
 | Identity and Access | MFA and access governance gaps | MFA, Conditional Access, PIM | R-01, R-05, R-11 |
-| Endpoint Security | No EDR or central endpoint monitoring | Defender for Endpoint, ASR | R-02, R-04, R-07 |
+| Endpoint Security | No EDR or central monitoring | Defender for Endpoint, ASR | R-02, R-04, R-07 |
 | Cloud Security | No CSPM or workload protection | Defender for Cloud, Azure Policy | R-03, R-08 |
-| SOC Monitoring | No SIEM or SOAR | Microsoft Sentinel, Defender XDR | R-04 |
-| Data Protection | No DLP or classification | Microsoft Purview | R-06, R-10 |
-| Network and Remote Access | Controls require further assessment | Segmentation, firewall and secure access | R-07, R-11, R-12 |
-| Compliance | Stronger governance and assessment required | Compliance mapping and regular reviews | R-09 |
+| SOC Monitoring | No SIEM or SOAR | Sentinel, Defender XDR | R-04 |
+| Data Protection | No DLP or data classification | Microsoft Purview | R-06, R-10 |
+| Network and Remote Access | Controls require assessment | Segmentation, firewall, secure access | R-07, R-11, R-12 |
+| Compliance | Governance and assessments need improvement | Compliance mapping and regular reviews | R-09 |
 
 ## 10. Conclusion
 
-The security gap analysis identifies weaknesses across identity management, endpoint protection, cloud security, security monitoring, data protection and governance.
+The analysis identifies security gaps across identity management, endpoint protection, cloud security, security monitoring, data protection, network security and governance.
 
-The previous phishing, cloud exposure and ransomware incidents demonstrate the business impact of these weaknesses.
+Previous phishing, cloud exposure and ransomware incidents demonstrate the potential business impact of these weaknesses.
 
-FinRetail Global should prioritise the implementation of MFA, Conditional Access, Microsoft Defender for Endpoint, Microsoft Defender for Cloud and Microsoft Sentinel.
+FinRetail Global should prioritise the recommended improvements according to the Enterprise Cybersecurity Risk Register, available budget and management approval.
 
-These improvements will help the organisation strengthen its security posture, improve threat detection and response, protect customer information and support regulatory compliance.
-
-The recommended improvements should be implemented according to the risk priorities and available cybersecurity budget.
+These are proposed improvements for the fictional case study. They have not been deployed in a production environment.
