@@ -130,7 +130,24 @@ The project has strengthened my interest in cybersecurity, particularly Security
 
 I am happy to discuss the project in an interview, explain the security decisions made and clarify the reasoning behind the proposed architecture.
 
-## 9. Final Conclusion
+## 9. Supporting Evidence and Practical Portfolio
+
+Practical evidence supporting this project is available through my previous cybersecurity training projects.
+
+Rather than duplicating screenshots across repositories, the following GitHub projects provide access to the original practical documentation and supporting evidence.
+
+| Practical Area | Evidence and Project |
+|---|---|
+| Microsoft Entra ID | [Identity Security Project](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security) |
+| Privileged Access Management | [PAM Portfolio](https://github.com/PoojaSOC/Privileged-Access-Management-Portfolio) |
+| Microsoft Defender for Endpoint | [Defender for Endpoint Project](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint) |
+
+These projects provide supporting evidence of practical training activities, configurations and learning outcomes.
+
+The evidence demonstrates practical experience in controlled lab environments and should not be interpreted as proof of deployment within FinRetail's production environment.
+
+
+## 10. Final Conclusion
 
 Enterprise cybersecurity requires a balance between technical controls, business requirements, financial constraints and operational capabilities.
 
