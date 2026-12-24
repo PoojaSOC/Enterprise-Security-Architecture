@@ -6,9 +6,11 @@ Zero Trust is a security approach based on the principle of **"Never Trust, Alwa
 
 This means that users, devices and applications should not automatically be trusted, even when they are connected to the company network.
 
-Every access request must be verified before access is granted.
+Every access request should be evaluated before access is granted. Verification can consider identity, device security, location and access risk.
 
 For FinRetail Global, Zero Trust will help protect employee accounts, customer information, financial systems and company applications.
+
+Zero Trust is a security model supported by multiple technologies and security controls. It is not a single Microsoft product.
 
 ## 2. Why Does FinRetail Global Need Zero Trust?
 
@@ -24,6 +26,8 @@ The case study identifies several security weaknesses:
 
 These incidents show the need for stronger identity verification, access restrictions and continuous security monitoring.
 
+Zero Trust will help address these weaknesses by ensuring that access is verified and permissions are limited.
+
 ## 3. Three Main Principles of Zero Trust
 
 ### 3.1 Verify Explicitly
@@ -31,22 +35,26 @@ These incidents show the need for stronger identity verification, access restric
 Always verify the identity of users and check their devices and access conditions before allowing access.
 
 Proposed controls:
+
 - Multi-Factor Authentication (MFA).
 - Microsoft Entra ID.
 - Conditional Access policies.
 - Device compliance checks.
+- Risk-based access policies where supported and appropriately licensed.
 
-**Example:** An employee must complete MFA before accessing company applications.
+**Example:** An employee must complete MFA before accessing company applications. Access may also be restricted if the device does not meet the organisation's security requirements.
 
 ### 3.2 Use Least Privilege Access
 
 Users should receive only the permissions they need to perform their jobs.
 
 Proposed controls:
+
 - Role-Based Access Control (RBAC).
 - Privileged Identity Management (PIM).
 - Regular access reviews.
 - Separate administrator and standard user accounts.
+- Time-limited privileged access where appropriate.
 
 **Example:** An HR employee should not automatically have access to financial systems or customer payment information.
 
@@ -57,59 +65,92 @@ The company should always be prepared for a security incident.
 Security systems should continuously monitor activity and help detect suspicious behaviour.
 
 Proposed controls:
+
 - Microsoft Defender for Endpoint.
 - Microsoft Defender XDR.
 - Microsoft Sentinel.
 - Security alerts and incident response procedures.
+- Network segmentation and restricted access between systems.
 
 **Example:** If an employee's laptop shows suspicious activity, the security team can investigate and isolate the device to reduce further damage.
 
 ## 4. Proposed Zero Trust Security Controls
 
-| Security Area | Proposed Technology | Purpose |
+| **Security Area** | **Proposed Technology** | **Purpose** |
 |---|---|---|
-| Identity Management | Microsoft Entra ID | Manage employee identities |
+| Identity Management | Microsoft Entra ID | Manage employee and application identities |
 | Authentication | MFA | Verify user identity |
-| Access Control | Conditional Access | Check access conditions |
+| Access Control | Conditional Access | Evaluate access conditions |
 | Privileged Access | PIM | Control administrator permissions |
 | Device Management | Microsoft Intune | Manage and check device compliance |
 | Endpoint Protection | Defender for Endpoint | Detect and respond to endpoint threats |
+| Cloud Security | Microsoft Defender for Cloud | Improve cloud security posture and workload protection |
 | Data Protection | Microsoft Purview | Classify and protect sensitive information |
 | Security Monitoring | Defender XDR and Sentinel | Detect and investigate security threats |
+| Network Security | Azure Firewall and network segmentation | Restrict access between network resources |
 
 ## 5. Zero Trust Architecture Diagram
 
-The following diagram shows how the proposed Zero Trust security controls will work together.
+The following diagram shows how the proposed Zero Trust security controls work together.
 
-```mermaid
-flowchart TD
-    A[Employees and Administrators] --> B[Microsoft Entra ID]
+```mermaid id="z3m7kq"
+flowchart TB
+    USERS["Employees and Administrators"]
+    APPS["Business Applications and Workloads"]
+    DEVICES["Company and Approved BYOD Devices"]
 
-    B --> C[MFA]
-    B --> D[Conditional Access]
-    B --> E[Privileged Identity Management]
+    subgraph VERIFY["1. Verify Explicitly"]
+        ENTRA["Microsoft Entra ID"]
+        MFA["Multi-Factor Authentication"]
+        CA["Conditional Access"]
+        DEVICECHECK["Device Compliance and Access Risk"]
+    end
 
-    C --> F[Identity Verification]
-    D --> F
-    E --> G[Controlled Admin Access]
+    subgraph PRIVILEGE["2. Use Least Privilege"]
+        RBAC["Role-Based Access Control"]
+        PIM["Privileged Identity Management"]
+        REVIEWS["Access Reviews"]
+    end
 
-    F --> H[Access to Company Resources]
+    subgraph PROTECT["Security Protection"]
+        INTUNE["Microsoft Intune"]
+        MDE["Microsoft Defender for Endpoint"]
+        CLOUD["Microsoft Defender for Cloud"]
+        PURVIEW["Microsoft Purview"]
+        NETWORK["Network Segmentation"]
+    end
 
-    H --> I[Microsoft 365]
-    H --> J[Azure Applications]
-    H --> K[Company Devices]
+    subgraph MONITOR["3. Assume Breach"]
+        XDR["Microsoft Defender XDR"]
+        SENTINEL["Microsoft Sentinel"]
+        SOC["Security Operations Centre"]
+    end
 
-    K --> L[Microsoft Intune]
-    L --> M[Defender for Endpoint]
+    USERS --> ENTRA
+    DEVICES --> DEVICECHECK
+    ENTRA --> MFA
+    MFA --> CA
+    DEVICECHECK --> CA
+    CA --> RBAC
+    APPS --> RBAC
+    RBAC --> PIM
+    PIM --> REVIEWS
 
-    I --> N[Microsoft Defender XDR]
-    J --> N
-    M --> N
-    G --> N
+    DEVICES --> INTUNE
+    INTUNE --> MDE
+    APPS --> CLOUD
+    APPS --> PURVIEW
+    APPS --> NETWORK
 
-    N --> O[Microsoft Sentinel]
-    O --> P[Security Monitoring and Incident Response]
+    ENTRA --> XDR
+    MDE --> XDR
+    CLOUD --> SENTINEL
+    PURVIEW --> SENTINEL
+    XDR --> SENTINEL
+    SENTINEL --> SOC
 ```
+
+*Note: This is a proposed logical architecture. Actual access decisions, integrations and monitoring capabilities depend on product configuration, licensing and supported services.*
 
 ## 6. Applying Zero Trust to FinRetail Global
 
@@ -126,6 +167,8 @@ The proposed Zero Trust approach will be applied across the organisation:
 **Data protection:** Use Microsoft Purview to classify sensitive information and apply suitable protection policies.
 
 **Security monitoring:** Use Defender XDR and Microsoft Sentinel to identify suspicious activity and support incident investigations.
+
+**Application access:** Apply appropriate identity and access controls to business applications and workloads, including non-human identities where relevant.
 
 ## 7. Benefits of Zero Trust
 
@@ -153,11 +196,14 @@ The organisation should:
 5. Strengthen cloud and data access controls.
 6. Connect security alerts to central monitoring.
 7. Test the controls with a pilot group before wider deployment.
+8. Review access policies regularly and improve them as security requirements change.
 
 Licensing, implementation costs and compatibility should be reviewed against the AUD $250,000 cybersecurity improvement budget.
 
 ## 9. Conclusion
 
-Zero Trust will provide FinRetail Global with a stronger security approach by verifying every access request, limiting user permissions and continuously monitoring activity.
+Zero Trust will provide FinRetail Global with a stronger security approach by verifying access requests, limiting user permissions and continuously monitoring activity.
 
 By introducing Microsoft Entra ID, MFA, Conditional Access, PIM, Intune, Defender and Microsoft Sentinel, the organisation can reduce security risks and better protect its business systems and customer information.
+
+**Project status:** Proposed architecture design. Production deployment has not been completed or claimed.
