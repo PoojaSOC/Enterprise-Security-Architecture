@@ -72,9 +72,12 @@ The following links provide access to supporting evidence from my practical cybe
 | Defender Antivirus Protection | [View Defender Project](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint) |
 | Endpoint Detection Testing | [View Defender Project](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint) |
 | Endpoint Security Validation | [View Defender Project](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint) |
+| User Account Management | [View Screenshot – Daniel Silva User Overview](screenshots-sanitised/01-Daniel-Silva-User-Account-Overview.png) |
+| Group Membership Management | [View Screenshot – Daniel Silva Group Membership](screenshots-sanitised/32-Audit-Log-Daniel-Group-Membership-Details.png) |
+| Group Creation and Audit Validation | [View Screenshot – Entra Audit Logs](screenshots-sanitised/31-Microsoft-Entra-Audit-Logs-Validation.png) |
 
 **Explore the complete projects:**
-
+| Security Capability | Practical Evidence |
 - [Microsoft Entra Identity Security](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security)
 - [Privileged Access Management](https://github.com/PoojaSOC/Privileged-Access-Management-Portfolio)
 - [Microsoft Defender for Endpoint](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint)
