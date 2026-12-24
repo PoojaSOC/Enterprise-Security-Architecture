@@ -1,4 +1,5 @@
 # Enterprise Cybersecurity Architecture
+
 ### FinRetail Global | Enterprise Security Transformation
 
 **A cybersecurity architecture and professional development portfolio project**
@@ -13,7 +14,7 @@ The proposed solution considers Zero Trust principles, Microsoft security techno
 
 ## What I Worked On
 
-The project brought together several areas of enterprise cybersecurity:
+The project brings together several areas of enterprise cybersecurity:
 
 - Analysing business security requirements and identifying security gaps.
 - Assessing cybersecurity risks and prioritising improvements.
@@ -21,7 +22,7 @@ The project brought together several areas of enterprise cybersecurity:
 - Exploring identity, endpoint, cloud and data protection strategies.
 - Planning security monitoring and incident response capabilities.
 - Reviewing governance, compliance and security investment priorities.
-- Documenting practical exercises and lessons learned.
+- Documenting practical exercises, validation activities and lessons learned.
 
 ## Explore the Project
 
@@ -33,14 +34,15 @@ The repository is organised into the following project areas:
 | `02-risk-assessment` | Risk identification and assessment |
 | `03-security-architecture` | Proposed enterprise security design |
 | `04-soc-operations` | Security monitoring and incident response |
+| `05-budget-roadmap` | Budget allocation and implementation planning |
 | `06-compliance-governance` | Governance and compliance |
-| `07-budget-roadmap` | Budget and implementation planning |
 | `07-practical-implementation` | Practical security activities and validation |
+| `08-screenshots-sanitised` | Sanitised screenshots and supporting evidence |
 | `09-lessons-learned` | Project reflection and key learnings |
 
 ## Practical Cybersecurity Projects
 
-Alongside this architecture project, I have completed practical exercises in authorised training environments.
+Alongside this architecture project, I have documented practical exercises in authorised training environments.
 
 Explore my supporting GitHub projects:
 
@@ -52,9 +54,8 @@ These projects provide supporting documentation, configuration examples and evid
 
 ## Project Scope
 
-This portfolio was developed for educational purposes, professional development and practical cybersecurity demonstration.
+This project was created to help me learn enterprise cybersecurity, improve my skills and demonstrate what I have learned.
 
-FinRetail Global is a simulated organisation. The enterprise architecture represents a proposed security design, not a completed production deployment.
+FinRetail Global is a fictional company created for this project. I designed a cybersecurity plan for this company, but I did not deploy the proposed security solutions in a real business environment.
 
-Practical exercises were conducted separately in authorised training environments. Their results should not be interpreted as evidence that the proposed FinRetail controls have been deployed.
-
+I also completed practical cybersecurity exercises in separate training labs. These exercises helped me gain hands-on experience with security tools and technologies. The lab work was separate from the FinRetail Global project.
