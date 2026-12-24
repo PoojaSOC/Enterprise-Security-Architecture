@@ -2,37 +2,66 @@
 
 ## 1. Purpose
 
-This document describes the practical environments and security tools used to support the FinRetail Global security architecture project.
+This document describes the controlled training environments, security technologies and practical activities used to support the FinRetail Global security architecture project.
 
-## 2. Lab Environment
+The practical exercises help demonstrate selected security controls without requiring access to FinRetail's production environment.
 
-Practical security exercises were completed using controlled training environments and Microsoft cloud services.
+## 2. Lab Technologies
 
-The environments included:
-
-- Microsoft Entra ID for identity and access management exercises.
-- Microsoft Defender for Endpoint for endpoint onboarding and protection testing.
-- Azure virtual machines for Windows endpoint testing.
-- Microsoft Sentinel for security monitoring learning and investigation exercises.
-
-## 3. Security Technologies
-
-The project considers the following Microsoft security technologies:
-
-| Security Area | Technology |
+| Technology | Purpose |
 |---|---|
-| Identity Security | Microsoft Entra ID |
-| Endpoint Security | Microsoft Defender for Endpoint |
-| Cloud Security | Microsoft Defender for Cloud and Azure security controls |
-| Security Monitoring | Microsoft Sentinel |
-| Data Protection | Microsoft Purview and Azure Backup |
+| Microsoft Entra ID | Identity and access management |
+| Microsoft 365 | User accounts and collaboration services |
+| Microsoft Defender for Endpoint | Endpoint onboarding and protection |
+| Microsoft Azure | Cloud resources and virtual machines |
+| Microsoft Sentinel | Security monitoring and investigation |
+| Microsoft Purview | Data classification and information protection |
+| Azure Backup | Data backup and recovery |
 
-## 4. Practical Evidence
+Technology availability depends on the training environment and available licensing.
 
-Screenshots and relevant test results from completed practical exercises will be included in the project evidence folders.
+## 3. Practical Validation Scope
 
-Training lab evidence will be identified separately from proposed FinRetail security configurations.
+The project covers five security areas:
 
-## 5. Scope
+- **Identity:** User accounts, security groups and Conditional Access.
+- **Endpoint:** Device onboarding, antivirus and endpoint protection settings.
+- **Cloud:** Azure resource security and configuration review.
+- **Monitoring:** Security logs, alerts and incident investigation.
+- **Data Protection:** Information classification, DLP and backup protection.
 
-The practical exercises support the understanding of security controls and their potential application within FinRetail. They do not represent a completed deployment within FinRetail's actual environment.
+## 4. Lab Safety and Evidence
+
+All practical exercises must follow these precautions:
+
+- Use authorised training environments.
+- Use fictional identities and avoid real customer information.
+- Never publish passwords, access keys or sensitive account details.
+- Sanitise screenshots before uploading them to GitHub.
+- Record actual results rather than assuming a control has worked.
+- Clearly distinguish simulated exercises from enforced security controls.
+
+## 5. Supporting Practical Work
+
+Completed practical exercises provide supporting experience in:
+
+- Microsoft Entra ID identity and access management.
+- Microsoft Defender for Endpoint onboarding and endpoint protection.
+
+These exercises are separate from the proposed FinRetail production environment.
+
+## 6. Implementation Status
+
+| Security Area | Current Status |
+|---|---|
+| Identity Security | Practical exercises completed |
+| Endpoint Security | Practical exercises completed |
+| Cloud Security | Practical work planned |
+| Security Monitoring | Practical work planned |
+| Data Protection | Practical work planned |
+
+## 7. Scope and Limitations
+
+The FinRetail security architecture represents a proposed target state. Practical exercises are performed in controlled training environments and demonstrate selected configurations only.
+
+Full enterprise deployment and control effectiveness would require separate implementation, testing and approval.
