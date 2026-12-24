@@ -74,7 +74,7 @@ The following links provide direct access to selected screenshots demonstrating 
 | Just-in-Time Privileged Access | [View Screenshot – Sarah PIM Activation Success](https://github.com/PoojaSOC/Privileged-Access-Management-Portfolio/blob/main/screenshots-sanitised/12-Sarah-PIM-Activation-Success.png) |
 | Endpoint Security Validation | [View Screenshot – ASR Audit Events](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint/blob/main/Scenario-2-Endpoint-Protection/screenshots-sanitised/07-06-ASR-Audit-Events.png) |
 | Least-Privilege Access | [View Screenshot – Security Reader Role Assignment](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security/blob/main/screenshots-sanitised/08-Security-Reader-Role-Assignment.png) |
-| Privileged Access Verification | [View Screenshot – Sarah Access Denied Before PIM Activation](https://github.com/PoojaSOC/Privileged-Access-Management-Portfolio/blob/main/screenshots-sanitised/16-Sarah-Admin-Centre-Access-Denied-Before-Activation%282%29.webp) |
+| Privileged Access Verification | [View Screenshot – Sarah Access Denied Before PIM Activation](https://github.com/PoojaSOC/Privileged-Access-Management-Portfolio/blob/main/screenshots-sanitised/16-Sarah-Admin-Centre-Access-Denied-Before-Activation%282%29.png) |
 | Endpoint Security Monitoring | [View Screenshot – ASR Device Timeline](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint/blob/main/Scenario-2-Endpoint-Protection/screenshots-sanitised/07-07-ASR-Device-Timeline.png) |
 
 **Explore the complete projects:**
