@@ -12,8 +12,8 @@ The organisation provides online financial services, retail payment processing, 
 
 The organisation requires a modern enterprise security architecture to protect customer information, employee identities, financial transactions and critical business systems.
 
-| **Organisation Profile** | **Details** |
-| ------------------------ | ----------- |
+| Organisation Profile | Details |
+|---|---|
 | Industry | Financial Services & Retail Technology |
 | Headquarters | Melbourne, Australia |
 | Branch Offices | Sydney, Brisbane and Colombo (Sri Lanka) |
@@ -28,8 +28,8 @@ The organisation requires a modern enterprise security architecture to protect c
 
 ## 2. Current Technology Environment
 
-| **Domain** | **Existing Infrastructure** |
-| --- | --- |
+| Domain | Existing Infrastructure |
+|---|---|
 | Identity | Active Directory and Microsoft Entra ID |
 | Domain Controllers | 4 Windows Server 2022 Domain Controllers |
 | Licensing | Microsoft 365 E5 |
@@ -47,8 +47,8 @@ The organisation requires a modern enterprise security architecture to protect c
 
 The organisation has experienced three significant cybersecurity incidents.
 
-| **Incident** | **Business Impact** |
-| --- | --- |
+| Incident | Business Impact |
+|---|---|
 | Phishing and mailbox compromise | AUD $75,000 estimated financial impact |
 | Public Azure Storage exposure | 120,000 records exposed for 12 days |
 | Ransomware attack | AUD $250,000 business impact and four days of recovery |
@@ -61,8 +61,8 @@ These incidents demonstrate weaknesses in identity security, cloud configuration
 
 ## 4. Current Security Gaps
 
-| **Security Domain** | **Identified Weakness** |
-| --- | --- |
+| Security Domain | Identified Weakness |
+|---|---|
 | Identity | MFA only enabled for administrators; no Conditional Access or PIM |
 | Endpoint | No EDR, centralised endpoint monitoring or device compliance policies |
 | Email | Phishing attack resulted in mailbox compromise |
@@ -77,20 +77,20 @@ These incidents demonstrate weaknesses in identity security, cloud configuration
 
 The Board has instructed the Cybersecurity Architecture Team to address the following business requirements.
 
-| **ID** | **Business Requirement** | **Proposed Security Solution** |
-| --- | --- | --- |
-| BR-01 | Implement Zero Trust Architecture | Entra ID, MFA, PIM and Conditional Access |
-| BR-02 | Reduce phishing incidents | Defender for Office 365 and email security controls |
-| BR-03 | Improve detection and response | Microsoft Sentinel, Defender XDR and EDR |
+| ID | Business Requirement | Proposed Security Solution |
+|---|---|---|
+| BR-01 | Implement Zero Trust Architecture | Microsoft Entra ID, MFA, PIM and Conditional Access |
+| BR-02 | Reduce phishing incidents | Microsoft Defender for Office 365 and email security controls |
+| BR-03 | Improve detection and response | Microsoft Sentinel, Microsoft Defender XDR and Microsoft Defender for Endpoint |
 | BR-04 | Protect sensitive customer data | Microsoft Purview, DLP and encryption |
-| BR-05 | Enable secure remote working | Intune, device compliance and Conditional Access |
+| BR-05 | Enable secure remote working | Microsoft Intune, device compliance and Conditional Access |
 | BR-06 | Meet compliance requirements | Security governance, auditing and control assessments |
 
 ---
 
 ## 6. Regulatory and Security Requirements
 
-The security architecture must support alignment with the following regulatory and security frameworks:
+The security architecture must consider alignment with the following regulatory and security frameworks.
 
 ### Australia
 
@@ -103,7 +103,11 @@ The security architecture must support alignment with the following regulatory a
 - PCI DSS
 - GDPR
 
-Framework alignment and applicable regulatory obligations will be assessed separately. Formal certification is outside the scope of this educational project.
+The applicability of each regulation and framework will depend on the organisation's actual business activities, data processing and legal obligations.
+
+For example, PCI DSS applies where payment card data is stored, processed or transmitted, or where an organisation otherwise falls within its scope. GDPR applicability depends on the organisation's relevant connection to EU data protection rules.
+
+Formal certification is outside the scope of this educational project.
 
 ---
 
@@ -119,11 +123,15 @@ The security architecture must consider the following constraints:
 - Protect customer information and financial transactions.
 - Introduce security controls in phases to reduce implementation risks.
 
+---
+
 ## 8. Business-to-Security Architecture
 
 The following diagram illustrates how the organisation's business requirements connect to the proposed security architecture.
 
-![FinRetail Global Business-to-Security Architecture](../08-screenshots-sanitised/business-to-security-architecture.png)
+[FinRetail Global Business-to-Security Architecture](../03-security-architecture/diagrams/business-to-security-architecture.png)
+
+---
 
 ## 9. My Responsibilities
 
@@ -140,7 +148,8 @@ As the Security Architecture Designer, my responsibilities within this simulated
 - Mapping security controls to relevant compliance frameworks.
 - Validating selected security controls in an authorised lab environment.
 - Documenting implementation evidence and security recommendations.
-These are proposed business outcomes and will require implementation and effectiveness validation.    
+
+---
 
 ## 10. Expected Business Outcomes
 
@@ -155,4 +164,14 @@ The proposed security architecture aims to achieve the following outcomes:
 - Better security governance and accountability.
 - Improved visibility across the organisation's IT environment.
 
-These are proposed business outcomes and will require implementation and effectiveness validation.
+These are proposed outcomes. They will need to be implemented, tested and measured to confirm their effectiveness.
+
+---
+
+## Project Scope and Disclaimer
+
+FinRetail Global is a simulated organisation created for educational and professional development purposes.
+
+This document describes proposed business requirements and security improvements. It does not represent a completed production deployment.
+
+Practical cybersecurity exercises were conducted separately in authorised training environments. Their results demonstrate hands-on learning and do not mean that the proposed security controls have been deployed in FinRetail Global.
