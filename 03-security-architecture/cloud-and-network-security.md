@@ -4,24 +4,24 @@
 
 Cloud and network security are important for protecting FinRetail Global's business applications, customer information and internal systems.
 
-The organisation uses Microsoft Azure for its customer portal, mobile banking API, HR system, Azure SQL and Azure Storage.
+The organisation uses Microsoft Azure for its customer portal, mobile banking API, HR system, Azure SQL Database and Azure Storage.
 
-The purpose of this document is to propose security controls that protect cloud resources, secure network connections and prevent unauthorised access.
+This document proposes security controls to protect cloud resources, secure network connections and prevent unauthorised access.
 
 ## 2. Current Cloud and Network Security Challenges
 
-The case study identifies the following cloud security weaknesses:
+The case study identifies the following weaknesses:
 
-- Azure Security Center Basic is currently in use.
-- No Cloud Security Posture Management (CSPM) capability is implemented.
-- No cloud workload protection is in place.
-- No formal cloud governance is established.
-- An Azure Storage account was accidentally made publicly accessible for 12 days.
+- Existing Azure Security Center Basic capabilities.
+- No formal Cloud Security Posture Management (CSPM).
+- No cloud workload protection.
+- No formal cloud governance framework.
+- An Azure Storage Account was publicly accessible for 12 days.
 - Approximately 120,000 records were exposed, including customer records, financial reports and internal documents.
 
 These weaknesses highlight the need for stronger cloud configuration management, access restrictions and continuous monitoring.
 
-## 3. Proposed Cloud Security Architecture
+## 3. Proposed Cloud Security Controls
 
 ### 3.1 Microsoft Defender for Cloud
 
@@ -30,9 +30,9 @@ Microsoft Defender for Cloud is proposed to improve the security of Azure resour
 It can help the organisation:
 
 - Identify cloud security weaknesses.
-- Assess the security configuration of Azure resources.
+- Assess Azure resource configurations.
 - Provide security recommendations.
-- Detect threats affecting supported cloud workloads.
+- Detect threats affecting supported workloads.
 - Improve cloud security visibility.
 
 ### 3.2 Cloud Security Posture Management (CSPM)
@@ -44,10 +44,8 @@ Proposed controls include:
 - Review Azure security recommendations.
 - Identify publicly accessible storage resources.
 - Monitor insecure configurations.
-- Apply Azure security policies.
+- Apply Azure Policy.
 - Regularly review cloud security posture.
-
-**Example:** If an Azure Storage account is accidentally configured for public access, security monitoring and configuration policies can help identify and prevent the exposure.
 
 ### 3.3 Azure Storage Security
 
@@ -55,7 +53,7 @@ Azure Storage must be protected because it can contain sensitive customer and bu
 
 Proposed controls include:
 
-- Disable anonymous public access where it is not required.
+- Disable unnecessary anonymous public access.
 - Apply Role-Based Access Control (RBAC).
 - Use Microsoft Entra ID authentication where supported.
 - Enable encryption for stored data.
@@ -69,13 +67,13 @@ Cloud workloads such as virtual machines, databases and applications should be p
 
 Proposed controls include:
 
-- Microsoft Defender for Cloud workload protection plans.
+- Appropriate Microsoft Defender for Cloud workload protection plans.
 - Regular security updates and patching.
 - Secure configuration of cloud resources.
-- Monitoring of suspicious workload activity.
+- Monitoring suspicious workload activity.
 - Restricting unnecessary network access.
 
-The required Defender for Cloud plans and licensing should be reviewed before implementation.
+Required licensing and Defender for Cloud capabilities must be confirmed before implementation.
 
 ## 4. Proposed Network Security Controls
 
@@ -89,7 +87,6 @@ It can help:
 - Apply network and application rules.
 - Restrict unauthorised connections.
 - Monitor network traffic.
-- Support centralised network security management.
 
 ### 4.2 Network Segmentation
 
@@ -102,52 +99,68 @@ Proposed network segments include:
 - Database and storage resources.
 - Management and administrative systems.
 
-This helps reduce unnecessary communication between systems and limits the potential impact of a security incident.
+This helps limit unnecessary communication between systems and reduce the potential impact of a security incident.
 
 ### 4.3 Secure Remote Access
 
-FinRetail Global needs secure remote access for employees working outside the office.
+Employees working outside the office require secure remote access.
 
 Proposed controls include:
 
-- MFA for remote access.
-- Conditional Access policies.
-- Secure VPN or approved remote access solutions where required.
-- Device compliance checks.
-- Restricted administrative access.
-- Monitoring of remote sign-in activity.
+- Enforce MFA.
+- Implement Conditional Access.
+- Use approved VPN or secure remote access solutions where required.
+- Apply device compliance checks.
+- Restrict administrative access.
+- Monitor remote sign-in activity.
 
 ## 5. Proposed Cloud and Network Security Architecture
 
-The following diagram shows the proposed security controls for Azure and the organisation's network.
+The following diagram shows how the proposed cloud and network security controls work together.
 
-```mermaid id="7nq2ab"
+```mermaid
 flowchart TD
-    A[Employees and Remote Users] --> B[Microsoft Entra ID]
-    B --> C[MFA and Conditional Access]
+    A["Employees and Remote Users"]
+    B["Customer Applications and APIs"]
 
-    C --> D[Secure Network Access]
+    A --> C["Microsoft Entra ID"]
+    B --> D["Azure Network Security"]
 
-    D --> E[Azure Firewall]
-    E --> F[Network Segmentation]
+    C --> E["MFA and Conditional Access"]
+    E --> D
 
-    F --> G[Customer Portal]
-    F --> H[Mobile Banking API]
-    F --> I[Internal HR System]
+    D --> F["Azure Firewall"]
+    F --> G["Network Segmentation"]
 
-    G --> J[Azure SQL and Storage]
-    H --> J
-    I --> J
+    G --> H["Business Applications"]
+    G --> I["Azure SQL Database"]
+    G --> J["Azure Storage"]
 
-    K[Microsoft Defender for Cloud] --> L[CSPM and Security Recommendations]
-    K --> M[Cloud Workload Protection]
+    K["Microsoft Defender for Cloud"] --> L["CSPM and Workload Protection"]
+    L --> H
+    L --> I
+    L --> J
 
-    J --> N[Storage Access Monitoring]
-    L --> O[Microsoft Sentinel]
-    M --> O
-    N --> O
+    M["Azure Policy"] --> N["Configuration Governance"]
+    N --> H
+    N --> I
+    N --> J
 
-    O --> P[Security Monitoring and Incident Response]
+    H --> O["Microsoft Sentinel"]
+    I --> O
+    J --> O
+    F --> O
+    K --> O
+
+    classDef identity fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef network fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    classDef cloud fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef monitoring fill:#fef3c7,stroke:#d97706,color:#78350f
+
+    class A,B,C,E identity
+    class D,F,G network
+    class H,I,J,K,L,M,N cloud
+    class O monitoring
 ```
 
 ## 6. Monitoring and Security Management
@@ -163,11 +176,11 @@ Proposed monitoring activities include:
 - Investigating suspicious access to cloud resources.
 - Reviewing Defender for Cloud security recommendations.
 
-Microsoft Sentinel can be used to collect and analyse supported security logs from Azure and other connected security services.
+Microsoft Sentinel can collect and analyse supported security logs from Azure and other connected services.
 
 ## 7. Expected Security Benefits
 
-The proposed cloud and network security controls will help FinRetail Global:
+The proposed architecture will help FinRetail Global:
 
 - Reduce the risk of public cloud data exposure.
 - Improve visibility of Azure security weaknesses.
@@ -185,10 +198,10 @@ The organisation should introduce these controls in stages:
 2. Identify publicly accessible storage accounts.
 3. Review access permissions and apply RBAC.
 4. Assess Defender for Cloud and CSPM requirements.
-5. Design network segmentation based on business needs.
+5. Design network segmentation.
 6. Review Azure Firewall and secure remote access requirements.
 7. Enable appropriate monitoring and security alerts.
-8. Test the controls before production deployment.
+8. Test security controls before production deployment.
 
 Licensing, network design, implementation costs and operational requirements should be reviewed against the AUD $250,000 cybersecurity improvement budget.
 
@@ -196,4 +209,8 @@ Licensing, network design, implementation costs and operational requirements sho
 
 Cloud and network security are essential for protecting FinRetail Global's applications, infrastructure and sensitive information.
 
-By introducing Microsoft Defender for Cloud, CSPM, Azure Firewall, network segmentation and secure storage configurations, the organisation can improve its cloud security posture and reduce the risk of unauthorised access and data exposure.
+The proposed use of Microsoft Defender for Cloud, CSPM, Azure Firewall, network segmentation and secure storage configurations will help improve the organisation's security posture.
+
+These improvements support the treatment of R-03 (Azure Storage Data Exposure), R-08 (Cloud Workload Compromise), R-11 (Unauthorised Internal Access) and R-12 (Unauthorised Network Access).
+
+These are proposed architecture improvements and have not been deployed in a production environment.
