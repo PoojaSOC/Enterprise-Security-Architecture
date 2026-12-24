@@ -2,87 +2,59 @@
 
 ## 1. Introduction
 
-Backup and disaster recovery are important for protecting FinRetail Global's business information and keeping critical services available during unexpected incidents.
+Backup and disaster recovery help protect business information and restore critical services after unexpected incidents.
 
-The organisation experienced a ransomware attack that affected 35 employee laptops and one file server. Recovery took four days and resulted in an estimated financial impact of AUD $250,000.
+FinRetail Global previously experienced a ransomware attack affecting 35 employee laptops and one file server. Recovery took four days and resulted in an estimated AUD $250,000 business impact.
 
-The purpose of this document is to propose backup and disaster recovery controls to reduce data loss, improve recovery and support business continuity.
+This document proposes security controls to reduce data loss, improve recovery and support business continuity.
 
-## 2. Current Backup and Recovery Challenges
+## 2. Current Backup and Recovery Situation
 
 According to the case study:
 
-- Daily backups are currently performed.
-- A ransomware incident affected 35 employee laptops and one file server.
+- Daily backups are performed.
+- A previous ransomware incident affected 35 laptops and one file server.
 - Recovery took four days.
-- The financial impact was approximately AUD $250,000.
+- The estimated business impact was AUD $250,000.
 
-The case study does not provide details about backup isolation, backup encryption or restoration testing. These areas should be assessed before finalising the recovery design.
+The case study does not confirm whether backups are isolated, encrypted, immutable or regularly tested. These areas require further assessment.
 
 ## 3. Proposed Backup Security Controls
 
-### 3.1 Regular Backups
+FinRetail Global should improve its backup protection through the following controls:
 
-FinRetail Global should maintain regular backups of important business information.
+- **Regular backups:** Protect critical file servers, Azure databases, Azure Storage, business applications and important Microsoft 365 information.
+- **Encryption:** Protect backup data against unauthorised access.
+- **Restricted access:** Use separate backup administration permissions and least privilege.
+- **Immutable backups:** Maintain protected backup copies that cannot easily be changed or deleted.
+- **Monitoring:** Monitor backup jobs and investigate failed or suspicious activities.
+- **Restoration testing:** Regularly test backups to confirm that information can be successfully restored.
 
-Proposed backup coverage includes:
-
-- Critical file servers.
-- Azure databases.
-- Azure Storage data.
-- Business applications.
-- Important Microsoft 365 information.
-
-Backup frequency should be based on business importance and how much data the organisation can afford to lose.
-
-### 3.2 Backup Protection
-
-Backups must be protected against accidental deletion, unauthorised access and ransomware.
-
-Proposed controls include:
-
-- Restrict access to backup systems.
-- Use separate backup administration permissions.
-- Encrypt backup data.
-- Maintain protected or immutable backup copies where supported.
-- Monitor backup activity.
-- Keep secure copies separate from normal production access.
-
-### 3.3 Backup Testing
-
-Backups are only useful if the organisation can successfully restore information.
-
-The IT and security teams should:
-
-- Test backup restoration regularly.
-- Verify that restored information is complete.
-- Document restoration results.
-- Investigate failed backup jobs.
-- Maintain recovery procedures.
+Microsoft 365 backup requirements should be assessed separately to confirm whether additional backup capabilities are needed.
 
 ## 4. Disaster Recovery Planning
 
-Disaster recovery describes how the organisation restores systems and information after a major incident.
+A disaster recovery plan explains how the organisation will restore systems and information after a major incident.
 
-FinRetail Global should develop a disaster recovery plan covering ransomware, system failures, cloud service disruptions and accidental data loss.
+The plan should cover ransomware, system failures, cloud service disruptions and accidental data loss.
 
-### 4.1 Recovery Time Objective (RTO)
+### Recovery Time Objective (RTO)
 
-RTO means the maximum acceptable time required to restore a system after an incident.
+RTO is the maximum acceptable time required to restore a system after an incident.
 
-For example, a critical customer application may require a shorter recovery time than a non-critical internal system.
+For example, a critical customer application may require faster recovery than a non-critical internal system.
 
-### 4.2 Recovery Point Objective (RPO)
+### Recovery Point Objective (RPO)
 
-RPO means the maximum acceptable amount of data loss measured in time.
+RPO is the maximum acceptable amount of data loss measured in time.
 
 For example, an RPO of four hours means the organisation aims to restore data from a point no more than four hours before the incident.
 
-Actual RTO and RPO targets should be agreed with business owners based on business impact and recovery costs.
+Actual RTO and RPO targets must be agreed with business owners through a Business Impact Assessment (BIA).
 
-### 4.3 Recovery Priorities
+### Recovery Priorities
 
-Proposed recovery priorities include:
+Proposed recovery priorities are:
 
 1. Critical customer-facing applications.
 2. Customer and financial databases.
@@ -90,94 +62,98 @@ Proposed recovery priorities include:
 4. File servers and employee business data.
 5. Internal support systems.
 
-The final order should be confirmed through a business impact assessment.
+The final recovery order should be confirmed through a business impact assessment.
 
 ## 5. Proposed Backup and Disaster Recovery Architecture
 
-The following diagram shows the proposed backup and recovery process.
+The following diagram shows how business systems, backup protection, monitoring and recovery activities work together.
 
-```mermaid id="8xq2ld"
+```mermaid
 flowchart TD
-    A[Business Applications and Servers] --> B[Backup Process]
-    C[Azure Databases and Storage] --> B
-    D[Microsoft 365 Data] --> B
+    A["Business Applications and File Servers"]
+    B["Azure Databases and Storage"]
+    C["Microsoft 365 Data"]
 
-    B --> E[Encrypted Backup Storage]
+    A --> D["Central Backup Process"]
+    B --> D
+    C --> D
 
-    E --> F[Protected Backup Copies]
-    E --> G[Backup Monitoring]
+    D --> E["Encrypted Backup Copies"]
+    E --> F["Protected and Immutable Backup Storage"]
 
-    F --> H[Recovery Testing]
+    F --> G["Regular Recovery Testing"]
+    F --> H["Backup Monitoring"]
+    H --> I["Backup Alerts"]
+    I --> J["IT and Security Team"]
 
-    G --> I[Backup Alerts]
-    I --> J[IT and Security Team]
-
-    H --> K[Disaster Recovery Plan]
+    G --> K["Disaster Recovery Plan"]
     J --> K
 
-    K --> L[Restore Critical Systems]
-    L --> M[Validate Data and Services]
-    M --> N[Return to Normal Operations]
+    K --> L["Restore Critical Systems"]
+    L --> M["Validate Data and Services"]
+    M --> N["Return to Normal Operations"]
+
+    classDef source fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef protection fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef monitoring fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef recovery fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+
+    class A,B,C source
+    class D,E,F protection
+    class G,H,I,J monitoring
+    class K,L,M,N recovery
 ```
 
 ## 6. Ransomware Recovery Process
 
-If ransomware affects company systems, the organisation should follow a controlled recovery process.
-
-Proposed steps include:
+If ransomware affects company systems, the organisation should follow a controlled recovery process:
 
 1. Identify affected devices and systems.
-2. Isolate compromised endpoints and systems where appropriate.
+2. Isolate compromised systems where appropriate.
 3. Investigate the incident and identify its scope.
 4. Prevent further unauthorised access.
 5. Confirm that backup copies are safe to restore.
-6. Restore systems and data from clean backups.
-7. Apply security updates and check system configurations.
-8. Validate that systems are working correctly.
-9. Monitor restored systems for further suspicious activity.
+6. Restore systems and information from clean backups.
+7. Apply security updates and review system configurations.
+8. Validate that restored systems are working correctly.
+9. Monitor for further suspicious activity.
 10. Document the incident and recovery results.
 
-The organisation should not restore systems until the security team has assessed the threat and confirmed that the selected backups are suitable.
+Systems should only be restored after the security team has assessed the threat and confirmed that the selected backups are suitable.
 
 ## 7. Roles and Responsibilities
 
 | Role | Responsibility |
 |---|---|
-| Security Manager | Oversee incident response and recovery decisions |
-| Security Engineers | Investigate incidents and support technical recovery |
-| SOC Analysts | Monitor alerts and identify suspicious activity |
-| IT Team | Manage backups and restore systems |
-| Business Owners | Confirm business recovery priorities |
-| Compliance Officer | Maintain relevant recovery and compliance evidence |
+| Security Manager | Oversee incident response and recovery decisions. |
+| Security Engineers | Investigate incidents and support technical recovery. |
+| SOC Analysts | Monitor alerts and identify suspicious activity. |
+| IT Team | Manage backups and restore systems. |
+| Business Owners | Confirm business recovery priorities. |
+| Compliance Officer | Maintain relevant recovery and compliance evidence. |
 
-## 8. Expected Security Benefits
+## 8. Implementation Priorities and Expected Benefits
 
-The proposed backup and disaster recovery architecture will help FinRetail Global:
+Proposed implementation activities:
 
-- Reduce the risk of permanent data loss.
-- Improve ransomware recovery.
-- Protect important business information.
-- Reduce service downtime.
-- Improve backup reliability.
-- Support business continuity.
-- Improve recovery planning and testing.
+- Review existing backup arrangements.
+- Identify critical systems and business information.
+- Agree on RTO and RPO targets.
+- Improve backup access controls and protection.
+- Introduce protected backup copies where appropriate.
+- Schedule regular restoration testing.
+- Document and test disaster recovery procedures.
 
-## 9. Implementation Considerations
+These improvements will help reduce permanent data loss, improve ransomware recovery, minimise service disruption and support business continuity.
 
-The organisation should introduce these controls in stages:
+Implementation costs must be considered within the AUD $250,000 cybersecurity improvement budget and prioritised alongside other security requirements.
 
-1. Review the existing daily backup process.
-2. Identify critical systems and business information.
-3. Complete a business impact assessment.
-4. Agree on RTO and RPO targets.
-5. Review backup access permissions and security.
-6. Introduce protected backup copies where appropriate.
-7. Schedule regular restoration testing.
-8. Document disaster recovery procedures.
-9. Conduct recovery exercises and update the plan.
+## 9. Conclusion
 
-Implementation costs and recovery requirements should be considered within the AUD $250,000 cybersecurity improvement budget.
+Backup and disaster recovery are essential for protecting FinRetail Global against ransomware, system failures and accidental data loss.
 
-## 10. Conclusion
+The proposed architecture focuses on secure backups, restricted access, recovery testing, monitoring and documented disaster recovery procedures.
 
-Backup and disaster recovery are essential for protecting FinRetail Global against ransomware, system failures
+These improvements support the treatment of R-02 (Ransomware Infection) and R-10 (Inadequate Recovery Readiness).
+
+All recommendations are proposed improvements for the fictional case study and have not been deployed in a production environment.
