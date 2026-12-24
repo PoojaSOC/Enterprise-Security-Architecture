@@ -1,6 +1,4 @@
-
-
-# Project Milestones and Deliverables
+# FinRetail Global – Project Milestones and Deliverables
 
 **Organisation:** FinRetail Global Pty Ltd  
 **Project:** Enterprise Security Architecture  
@@ -9,109 +7,115 @@
 
 ## 1. Project Overview
 
-This document identifies the major milestones and expected deliverables for FinRetail Global's cybersecurity improvement project.
+This document defines the major milestones and expected deliverables for FinRetail Global's proposed cybersecurity improvement project.
 
-It provides a way to monitor progress, assign responsibilities and confirm that each stage of the project has been completed.
+It provides a high-level structure for monitoring project progress, reviewing completed work and confirming that expected deliverables have been produced.
 
-## 2. Proposed Implementation Timeline
+The project is planned over 12 months, subject to management approval, available resources, licensing and budget.
 
-The following timeline illustrates the planned sequence and overlap of cybersecurity workstreams over 12 months.
+## 2. Proposed Project Timeline
 
+The following Gantt chart provides a high-level view of the planned project stages. Some activities may overlap to support efficient implementation.
 
 ```mermaid
 gantt
-    title FinRetail Global - Cybersecurity Transformation
+    title FinRetail Global – 12-Month Project Timeline
     dateFormat YYYY-MM-DD
     axisFormat %b
 
-    section Planning
-    Governance and Risk Review :a1, 2027-01-01, 2M
-    Licensing and Procurement :a2, 2027-02-01, 2M
+    section Assessment
+    Project assessment           :a1, 2027-01-01, 1M
 
-    section Security Protection
-    Identity and Email Security :b1, 2027-01-01, 3M
-    Endpoint Security :b2, 2027-02-01, 4M
-    Cloud and Network Security :b3, 2027-03-01, 5M
-    Data Protection and Recovery :b4, 2027-04-01, 5M
+    section Security Improvements
+    Identity security             :a2, 2027-02-01, 2M
+    Endpoint and email protection :a3, 2027-04-01, 2M
+    Cloud security improvements  :a4, 2027-06-01, 1M
 
     section Security Operations
-    SOC and Sentinel Foundations :c1, 2027-03-01, 3M
-    Automation and Threat Hunting :c2, 2027-06-01, 5M
+    Security monitoring           :a5, 2027-07-01, 2M
+    Incident response readiness   :a6, 2027-09-01, 1M
 
-    section Assurance
-    Security Validation :d1, 2027-09-01, 3M
-    Training and Operational Handover :d2, 2027-11-01, 2M
+    section Assurance and Closure
+    Security validation           :a7, 2027-10-01, 1M
+    Compliance review              :a8, 2027-11-01, 1M
+    Project closure                :a9, 2027-12-01, 1M
 ```
 
+*Note: The chart uses an illustrative January–December 2027 planning period. Actual start dates should be confirmed by management.*
 
 ## 3. Project Milestones
 
-| Milestone | Timeline | Main Activities | Expected Result |
-|---|---|---|---|
-| M1 – Project Assessment | Month 1 | Review business requirements, risks and existing security | Security baseline documented |
-| M2 – Identity Improvements | Months 2–3 | Plan MFA, Conditional Access and privileged access controls | Improved identity security |
-| M3 – Endpoint and Email Protection | Months 4–5 | Deploy and validate endpoint and email controls | Better protection against malware and phishing |
-| M4 – Cloud Security Improvements | Month 6 | Review Azure configurations, policies and network controls | Reduced cloud security exposure |
-| M5 – Security Monitoring | Months 7–8 | Configure Sentinel and relevant data connectors | Improved security visibility |
-| M6 – Incident Response Readiness | Month 9 | Develop and test response procedures | Improved incident handling |
-| M7 – Security Validation | Month 10 | Test security controls and recovery procedures | Validation evidence documented |
-| M8 – Compliance Review | Month 11 | Review security controls against relevant requirements | Compliance gaps identified |
-| M9 – Project Closure | Month 12 | Review results and prepare future recommendations | Final project report completed |
+| Milestone | Timeline | Completion Checkpoint |
+|---|---|---|
+| M1 – Project Assessment | Month 1 | Business requirements, security gaps and risks reviewed. |
+| M2 – Identity Improvements | Months 2–3 | Identity security design and implementation evidence reviewed. |
+| M3 – Endpoint and Email Protection | Months 4–5 | Endpoint and email protection deliverables reviewed. |
+| M4 – Cloud Security Improvements | Month 6 | Cloud security improvements and configuration evidence reviewed. |
+| M5 – Security Monitoring | Months 7–8 | SIEM monitoring and relevant data collection reviewed. |
+| M6 – Incident Response Readiness | Month 9 | Incident response procedures and escalation arrangements reviewed. |
+| M7 – Security Validation | Month 10 | Security testing and validation results documented. |
+| M8 – Compliance Review | Month 11 | Compliance gaps and outstanding actions documented. |
+| M9 – Project Closure | Month 12 | Final project report and future recommendations presented. |
 
 ## 4. Key Project Deliverables
 
-| Deliverable | Description | Evidence |
+| Deliverable | Expected Output | Completion Evidence |
 |---|---|---|
-| Business and security assessment | Document business requirements and existing security gaps | Assessment documents |
-| Risk assessment | Identify and prioritise cybersecurity risks | Risk register and treatment plan |
-| Security architecture | Define the proposed security design | Architecture diagrams and design documents |
-| Identity security design | Plan identity protection and access controls | Identity security documentation |
-| Endpoint protection | Define endpoint security improvements | Configuration and validation evidence |
-| Cloud security design | Document cloud protection requirements | Cloud security architecture |
-| SOC operations | Define monitoring and incident response processes | Playbooks and hunting documents |
-| Security validation | Review whether planned controls work as expected | Test results and screenshots |
-| Final project report | Summarise project outcomes and future improvements | Final report |
+| Business and security assessment | Documented business requirements and current security position. | Business requirements and security gap analysis. |
+| Risk assessment | Identified and prioritised cybersecurity risks. | Risk register, risk heat map and treatment plan. |
+| Security architecture | Proposed enterprise security design. | Architecture documents and diagrams. |
+| Security improvements | Documented identity, endpoint, email and cloud security outcomes. | Approved design documents and implementation records. |
+| SOC operations | Defined security monitoring and incident handling processes. | SOC procedures, threat hunting and incident response playbooks. |
+| Security validation | Evidence that selected security controls have been tested. | Test results, findings and sanitised screenshots. |
+| Compliance review | Assessment of relevant security and regulatory requirements. | Compliance mapping and gap assessment. |
+| Final project report | Summary of project delivery, outstanding risks and future recommendations. | Management review and final project report. |
 
 ## 5. Responsibility and Ownership
 
-The following responsibilities are proposed for the project.
+The following roles are proposed. Actual individuals and approval responsibilities must be confirmed by management.
 
 | Role | Main Responsibility |
 |---|---|
-| Security Manager | Overall project oversight and approval |
-| Security Engineers | Security design and technical implementation |
-| SOC Analysts | Monitoring, investigation and incident response |
-| Compliance Officer | Compliance reviews and evidence management |
-| IT Team | Endpoint, infrastructure and deployment support |
-| Senior Management | Budget approval and business decisions |
+| Security Manager | Overall project coordination, oversight and security approval. |
+| Security Engineers | Technical security design and implementation. |
+| SOC Analysts | Security monitoring, investigation and incident response. |
+| Compliance Officer | Compliance reviews and evidence management. |
+| IT Team | Infrastructure, endpoint and deployment support. |
+| Senior Management | Budget approval, business decisions and project oversight. |
 
-## 6. Project Monitoring
+## 6. Project Monitoring and Reporting
 
-Project progress should be reviewed regularly.
+Project progress should be reviewed regularly by the project team.
 
-The project team should:
+Monitoring activities should include:
 
-- Review completed and outstanding milestones.
-- Track actual expenditure against the approved budget.
-- Record implementation issues and delays.
-- Review security risks throughout the project.
-- Maintain evidence for completed activities.
-- Report significant issues to the Security Manager.
+- Reviewing completed and outstanding milestones.
+- Recording delays, implementation issues and dependencies.
+- Tracking expenditure against the approved AUD $250,000 project budget.
+- Reviewing changes to cybersecurity risks.
+- Maintaining evidence of completed deliverables.
+- Reporting significant issues to the Security Manager.
+- Escalating decisions requiring management approval.
+
+Detailed cost allocations are maintained separately in the Security Budget Estimate.
 
 ## 7. Project Completion Criteria
 
-The project can be considered ready for closure when:
+The project may be recommended for closure when:
 
-1. Planned security deliverables have been reviewed.
-2. Critical security improvements have been implemented or formally assigned for future action.
+1. Planned deliverables have been completed or formally identified as outstanding.
+2. Critical security improvements have been implemented or assigned an approved future action.
 3. Security validation results have been documented.
-4. Outstanding risks have been recorded.
-5. Budget expenditure has been reviewed.
-6. Management has received the final project report.
+4. Remaining risks and accepted exceptions have been recorded.
+5. Project expenditure has been reviewed against the approved budget.
+6. Relevant documentation and evidence have been organised.
+7. Management has received and reviewed the final project report.
+
+Project closure does not mean that all cybersecurity risks have been eliminated. Ongoing security monitoring and improvement will still be required.
 
 ## 8. Expected Project Outcomes
 
-The project is expected to provide:
+The project is expected to support:
 
 - Stronger identity and access protection.
 - Improved endpoint and email security.
@@ -120,16 +124,18 @@ The project is expected to provide:
 - Stronger customer data protection.
 - Better security governance and compliance visibility.
 
-## 9. Project Status
+These are expected outcomes, not confirmed results. Actual improvements must be supported by implementation and validation evidence.
 
-This document describes proposed milestones and deliverables.
+## 9. Project Status and Assumptions
 
-Actual completion dates, responsible individuals and implementation results should be updated during project delivery.
+This document describes a proposed 12-month project plan for a fictional organisation.
+
+The timeline, milestones and responsibilities are planning estimates. Actual completion dates, named owners and implementation results must be updated during project delivery.
+
+The proposed enterprise security architecture has not been deployed in FinRetail Global's production environment. Practical cybersecurity labs are separate authorised training activities and do not demonstrate production implementation.
 
 ## Conclusion
 
-The milestones and deliverables provide a clear way to manage FinRetail Global's cybersecurity improvement project.
+The project milestones and deliverables provide a high-level structure for managing FinRetail Global's proposed cybersecurity improvement project.
 
-They help ensure that security activities are planned, responsibilities are understood and progress can be measured throughout the 12-month implementation period.
-
-
+They establish clear checkpoints, expected outputs and responsibilities while supporting project monitoring, management oversight and final review.
