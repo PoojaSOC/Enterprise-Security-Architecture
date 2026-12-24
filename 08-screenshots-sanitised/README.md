@@ -57,24 +57,21 @@ This project documents practical endpoint protection exercises using Microsoft D
 
 ## 3. Selected Practical Evidence
 
-The following links provide access to supporting evidence from my practical cybersecurity projects.
+The following links provide direct access to selected screenshots demonstrating practical cybersecurity activities completed across my supporting projects.
 
 | Security Capability | Practical Evidence |
 |---|---|
-| User and Group Management | [View Entra ID Project](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security) |
-| Group-Based Licensing | [View Entra ID Project](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security) |
-| Multifactor Authentication | [View Entra ID Project](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security) |
-| Conditional Access | [View Entra ID Project](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security) |
-| Identity and Access Management | [View Entra ID Project](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security) |
-| Privileged Access Controls | [View PAM Portfolio](https://github.com/PoojaSOC/Privileged-Access-Management-Portfolio) |
-| Administrative Access Security | [View PAM Portfolio](https://github.com/PoojaSOC/Privileged-Access-Management-Portfolio) |
-| Endpoint Onboarding | [View Defender Project](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint) |
-| Defender Antivirus Protection | [View Defender Project](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint) |
-| Endpoint Detection Testing | [View Defender Project](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint) |
-| Endpoint Security Validation | [View Defender Project](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint) |
-| User Account Management | [View Screenshot – Daniel Silva User Overview](screenshots-sanitised/01-Daniel-Silva-User-Account-Overview.png) |
-| Group Membership Management | [View Screenshot – Daniel Silva Group Membership](screenshots-sanitised/32-Audit-Log-Daniel-Group-Membership-Details.png) |
-| Group Creation and Audit Validation | [View Screenshot – Entra Audit Logs](screenshots-sanitised/31-Microsoft-Entra-Audit-Logs-Validation.png) |
+| User Account Management | [View Screenshot – Daniel Silva User Created](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security/blob/main/screenshots-sanitised/03-Daniel-Silva-Created.png) |
+| Group-Based Access Management | [View Screenshot – Security Operations Group](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security/blob/main/screenshots-sanitised/06-M365-Security-Operations-Group-Creation.png) |
+| Group-Based Licensing | [View Screenshot – Daniel Silva Inherited Licence](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security/blob/main/screenshots-sanitised/11-Daniel-Silva-Inherited-Licence.png) |
+| Multifactor Authentication | [View Screenshot – Daniel MFA Methods](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security/blob/main/screenshots-sanitised/27-Daniel-MFA-Methods.png) |
+| Conditional Access | [View Screenshot – Conditional Access Validation](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security/blob/main/screenshots-sanitised/28-Conditional-Access-Validation.png) |
+| Identity Audit and Monitoring | [View Screenshot – Microsoft Entra Audit Logs](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security/blob/main/screenshots-sanitised/31-Microsoft-Entra-Audit-Logs-Validation.png) |
+| Privileged Role Management | [View Screenshot – PIM Active Assignments](https://github.com/PoojaSOC/Privileged-Access-Management-Portfolio/blob/main/screenshots-sanitised/02B-PIM-Active-Assignments.png) |
+| Just-in-Time Privileged Access | [View Screenshot – PIM Activation Success](https://github.com/PoojaSOC/Privileged-Access-Management-Portfolio/blob/main/screenshots-sanitised/12-Sarah-PIM-Activation-Success.webp) |
+| Privileged Access Deactivation | [View Screenshot – SharePoint Administrator Deactivation](https://github.com/PoojaSOC/Privileged-Access-Management-Portfolio/blob/main/screenshots-sanitised/27-Sarah-SharePoint-Administrator-Deactivation-Success.webp) |
+| Endpoint Protection Validation | [View Screenshot – Defender Quick Scan Completed](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint/blob/main/Scenario-2-Endpoint-Protection/screenshots-sanitised/07-03-Quick-Scan-Completed.png) |
+| Attack Surface Reduction | [View Screenshot – ASR Audit Events](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint/blob/main/Scenario-2-Endpoint-Protection/screenshots-sanitised/07-06-ASR-Audit-Events.png) |
 
 **Explore the complete projects:**
 | Security Capability | Practical Evidence |
