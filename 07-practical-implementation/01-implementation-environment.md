@@ -43,12 +43,15 @@ All practical exercises must follow these precautions:
 
 ## 5. Supporting Practical Work
 
-Completed practical exercises provide supporting experience in:
+Practical experience supporting this project includes hands-on exercises in Microsoft Entra ID, Privileged Access Management and Microsoft Defender for Endpoint.
 
-- Microsoft Entra ID identity and access management.
-- Microsoft Defender for Endpoint onboarding and endpoint protection.
+The following GitHub projects provide further details, implementation steps and supporting evidence:
 
-These exercises are separate from the proposed FinRetail production environment.
+- **Microsoft Entra ID – Identity and Access Management:** [View GitHub Project](https://github.com/PoojaSOC/Microsoft-Entra-Identity-Security)
+- **Privileged Access Management:** [View GitHub Project](https://github.com/PoojaSOC/Privileged-Access-Management-Portfolio)
+- **Microsoft Defender for Endpoint – Endpoint Onboarding and Protection:** [View GitHub Project](https://github.com/PoojaSOC/Microsoft-Defender-for-Endpoint)
+
+These projects demonstrate practical training activities completed in controlled lab environments. They are separate from the proposed FinRetail production environment.
 
 ## 6. Implementation Status
 
