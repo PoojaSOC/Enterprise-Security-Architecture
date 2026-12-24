@@ -1,260 +1,252 @@
-# FinRetail Global – Enterprise Threat Hunting
+# FinRetail Global – Incident Response Playbooks
 
 **Organisation:** FinRetail Global Pty Ltd  
 **Project:** Enterprise Security Architecture  
-**Document:** SOC Operations – Threat Hunting
+**Section:** SOC Operations  
+**Document:** Incident Response Playbooks
 
-## 1. Objective
+## 1. Purpose
 
-The objective of threat hunting is to proactively search for suspicious activity that may not have generated an existing security alert.
+The purpose of this document is to provide step-by-step incident response procedures for the Security Operations Centre (SOC) team at FinRetail Global.
 
-Threat hunting helps the SOC team identify possible security threats, investigate unusual behaviour and improve security monitoring.
+An incident response playbook explains what security analysts should do when a cybersecurity incident is detected.
 
-Hunting activities are based on business risks, security hypotheses and available security data.
+These procedures help the SOC team investigate security alerts, contain threats, reduce business impact and support recovery.
 
-A suspicious result does not automatically mean that a security incident has occurred. The SOC analyst must investigate the evidence before reaching a conclusion.
+The playbooks are based on the security incidents and risks identified in the FinRetail Global case study.
 
-## 2. Threat Hunting Scenarios
+## 2. Incident Response Objectives
 
-### Hunt 01 – Unusual Authentication Activity
+The main objectives are to:
 
-**Platform:** Microsoft Sentinel  
-**Data source:** `SigninLogs`
+- Detect and investigate security incidents.
+- Identify affected users, devices and systems.
+- Contain threats to prevent further damage.
+- Remove malicious activity where possible.
+- Support safe recovery of affected systems.
+- Preserve evidence for investigation.
+- Document lessons learned and improve security controls.
 
-**Hypothesis:** A compromised user account may be used to sign in from several unfamiliar IP addresses.
+## 3. Incident Response Process
 
-**KQL Query:**
+The SOC team should follow a structured incident response process.
 
-```kql
-SigninLogs
-| where TimeGenerated >= ago(7d)
-| where ResultType == "0"
-| where isnotempty(IPAddress)
-| summarize
-    UniqueIPs = dcount(IPAddress),
-    IPAddresses = make_set(IPAddress, 100),
-    SuccessfulSignIns = count()
-    by UserPrincipalName
-| where UniqueIPs >= 5
-| order by UniqueIPs desc
+### Incident Response Workflow
+
+```mermaid
+flowchart TD
+    A["Security Alert or Incident Report"] --> B["Initial Triage"]
+    B --> C["Investigate and Validate"]
+    C --> D{"Confirmed Security Incident?"}
+    D -->|No| E["Document and Close Alert"]
+    D -->|Yes| F["Classify and Prioritise"]
+    F --> G["Contain the Threat"]
+    G --> H["Remove Malicious Activity"]
+    H --> I["Recover Affected Systems"]
+    I --> J["Monitor for Further Activity"]
+    J --> K["Document and Review Lessons Learned"]
 ```
 
-**What this query does:**
+### Simple Explanation
 
-- Checks successful sign-ins from the last seven days.
-- Excludes records without an IP address.
-- Counts the different IP addresses used by each user.
-- Displays users who signed in from five or more IP addresses.
-- Shows the IP addresses for further investigation.
+1. **Detection:** A security alert or incident report is received.
+2. **Triage:** The analyst checks whether the alert requires investigation.
+3. **Investigation:** The analyst identifies what happened and which systems are affected.
+4. **Classification:** The incident is assigned an appropriate severity.
+5. **Containment:** Actions are taken to prevent further damage.
+6. **Eradication:** Malicious activity is removed.
+7. **Recovery:** Affected systems and services are safely restored.
+8. **Lessons learned:** The incident is documented and security improvements are identified.
 
-**Investigation steps:**
+## 4. Incident Severity Classification
 
-1. Compare the IP addresses with the user's normal sign-in activity.
-2. Review locations, device information and sign-in details.
-3. Check whether approved VPN or remote working explains the activity.
-4. Investigate unfamiliar or unexplained sign-ins.
-5. Escalate suspected account compromise.
+The SOC team should classify incidents based on their potential business impact, affected systems and urgency.
 
-**Important:** Multiple IP addresses alone do not prove that an account has been compromised. VPNs, mobile networks and legitimate travel can produce similar activity.
+| **Severity** | **Description** | **Example** |
+|---|---|---|
+| Critical | Major business disruption or serious compromise of sensitive systems or information | Widespread ransomware or major customer data exposure |
+| High | Confirmed compromise affecting important accounts, devices or systems | Compromised finance account |
+| Medium | Suspicious activity requiring investigation, with limited confirmed impact | Unusual sign-in activity |
+| Low | Minor security event with no confirmed compromise | Isolated unsuccessful login attempts |
 
-### Hunt 02 – Suspicious Office Process Activity
+The SOC analyst should escalate incidents according to the organisation's approved incident management and escalation procedures.
 
-**Platform:** Microsoft Defender XDR Advanced Hunting  
-**Data source:** `DeviceProcessEvents`
+## 5. Incident Response Playbooks
 
-**Hypothesis:** A malicious Office document may cause Word, Excel or PowerPoint to launch unusual command interpreters.
+### Playbook 01 – Phishing Email
 
-**MITRE ATT&CK:** T1059 – Command and Scripting Interpreter
+**Scenario:** An employee receives a suspicious email that may contain a malicious link or attachment.
 
-**KQL Query:**
+**Relevant tools:**
+- Microsoft Defender for Office 365.
+- Microsoft Defender XDR.
+- Microsoft Sentinel.
+- Microsoft Entra ID.
 
-```kql
-DeviceProcessEvents
-| where Timestamp >= ago(7d)
-| where InitiatingProcessFileName in~ (
-    "winword.exe",
-    "excel.exe",
-    "powerpnt.exe"
-)
-| where FileName in~ (
-    "powershell.exe",
-    "pwsh.exe",
-    "cmd.exe",
-    "wscript.exe",
-    "cscript.exe"
-)
-| project
-    Timestamp,
-    DeviceName,
-    AccountName,
-    InitiatingProcessFileName,
-    FileName,
-    ProcessCommandLine
-| order by Timestamp desc
-```
+**Response steps:**
 
-**What this query does:**
+1. Review the phishing alert or employee report.
+2. Identify the sender, recipient, subject and suspicious email content.
+3. Check whether other employees received the same email.
+4. Investigate whether the recipient clicked a link or opened an attachment.
+5. Check for related suspicious sign-in activity.
+6. Remove or quarantine malicious emails where appropriate and authorised.
+7. Escalate if an account or device may have been compromised.
+8. Record the investigation findings.
 
-- Checks endpoint process activity from the last seven days.
-- Looks for Word, Excel or PowerPoint starting command interpreters.
-- Displays the device, user and process command line.
-- Helps identify potentially suspicious activity.
+**Expected outcome:** Malicious emails are investigated and contained, and any affected users or devices are identified.
 
-**Investigation steps:**
+### Playbook 02 – Compromised User Account
 
-1. Review the parent and child process relationship.
-2. Examine the process command line.
-3. Check the device timeline and related security alerts.
-4. Identify whether the activity has a legitimate business purpose.
-5. Escalate suspicious activity for further investigation.
+**Scenario:** A user's account may have been compromised through phishing, stolen credentials or suspicious sign-in activity.
 
-**Important:** Office applications can legitimately start other processes in some business situations. The analyst should examine the process command line, device activity and surrounding events before deciding whether the activity is malicious.
+**Relevant tools:**
+- Microsoft Entra ID.
+- Microsoft Defender XDR.
+- Microsoft Sentinel.
+- Microsoft 365.
 
-### Hunt 03 – Phishing Emails Delivered to Users
+**Response steps:**
 
-**Platform:** Microsoft Defender XDR Advanced Hunting  
-**Data source:** `EmailEvents`
+1. Review the suspicious sign-in alert.
+2. Identify the affected user and source IP address.
+3. Review sign-in locations, devices and authentication details.
+4. Check for suspicious mailbox forwarding rules and inbox rules.
+5. Restrict or disable the affected account where appropriate.
+6. Reset the user's password using the approved identity recovery process.
+7. Revoke active sessions and tokens where supported.
+8. Remove unauthorised mailbox rules and forwarding settings.
+9. Review the account's recent activity for further suspicious actions.
+10. Document the incident and escalate if additional systems or accounts are affected.
 
-**Hypothesis:** Some phishing emails may have reached employee mailboxes and require investigation.
+**Expected outcome:** The compromised account is secured, unauthorised access is restricted and suspicious activity is investigated.
 
-**MITRE ATT&CK:** T1566 – Phishing
+### Playbook 03 – Malware or Ransomware Infection
 
-**KQL Query:**
+**Scenario:** A company endpoint shows signs of malware infection or ransomware activity.
 
-```kql
-EmailEvents
-| where Timestamp >= ago(7d)
-| where ThreatTypes contains "Phish"
-| where DeliveryAction =~ "Delivered"
-| project
-    Timestamp,
-    NetworkMessageId,
-    SenderFromAddress,
-    RecipientEmailAddress,
-    Subject,
-    ThreatTypes,
-    DeliveryAction
-| order by Timestamp desc
-```
+**Relevant tools:**
+- Microsoft Defender for Endpoint.
+- Microsoft Defender XDR.
+- Microsoft Sentinel.
+- Microsoft Intune.
 
-**What this query does:**
+**Response steps:**
 
-- Checks email activity from the last seven days.
-- Looks for messages identified as phishing.
-- Filters for messages recorded as delivered.
-- Displays sender, recipient, subject and delivery information.
+1. Review the malware or ransomware alert.
+2. Identify the affected device and logged-in user.
+3. Investigate related endpoint alerts and suspicious processes.
+4. Isolate the affected device using an approved endpoint response action where appropriate.
+5. Escalate the incident if multiple devices or servers are affected.
+6. Identify potentially affected files, systems and accounts.
+7. Remove malicious files and activity using approved security procedures.
+8. Confirm that the affected endpoint is safe before reconnecting it.
+9. Coordinate recovery with the IT and infrastructure teams.
+10. Document the investigation and recovery actions.
 
-**Investigation steps:**
+**Expected outcome:** The affected device is contained, malicious activity is addressed and safe recovery is coordinated.
 
-1. Identify employees who received the phishing emails.
-2. Review suspicious links and attachments.
-3. Investigate whether users clicked any malicious links.
-4. Review subsequent account sign-in activity.
-5. Check whether the email was removed or remediated.
-6. Escalate suspected account compromise.
+**Important:** Do not immediately reconnect an infected device to the network. Confirm that it has been investigated and secured first.
 
-**Important:** A phishing email being delivered does not prove that the recipient opened it or clicked a link. Additional investigation is required.
+### Playbook 04 – Azure Storage Data Exposure
 
-## 3. Threat Hunting Methodology
+**Scenario:** An Azure Storage Account may have been exposed through incorrect public access settings or unauthorised access.
 
-The SOC team should follow a structured process for each threat hunt.
+**Relevant tools:**
+- Microsoft Defender for Cloud.
+- Azure Activity Logs.
+- Azure Monitor.
+- Microsoft Sentinel.
+- Microsoft Entra ID.
 
-### Threat Hunting Process
+**Response steps:**
 
-1. **Select a security risk:** Choose an area that requires investigation.
-2. **Create a hypothesis:** Describe the suspicious activity being investigated.
-3. **Identify data sources:** Find the relevant security logs and tables.
-4. **Run a KQL query:** Search for unusual activity.
-5. **Investigate results:** Review suspicious events and gather evidence.
-6. **Record findings:** Document what was discovered.
-7. **Escalate where necessary:** Follow the incident response process if a possible security incident is identified.
-8. **Improve detection:** Update detection rules or recommend additional security controls.
+1. Review the cloud security alert or reported exposure.
+2. Identify the affected Azure Storage Account and resources.
+3. Check public access and network access settings.
+4. Review recent configuration changes and identify who made them.
+5. Investigate available storage access logs for unusual activity.
+6. Restrict public access where appropriate and authorised.
+7. Review access permissions and remove unnecessary access.
+8. Escalate possible customer information exposure to the security and privacy teams.
+9. Preserve relevant logs and investigation evidence.
+10. Document the incident and recommend improvements to cloud security controls.
 
-## 4. Hunt Documentation Template
+**Expected outcome:** Unnecessary exposure is restricted, affected resources are identified and possible data access is investigated.
 
-Every investigation should be recorded so the SOC team can review what was checked and what was discovered.
+**Important:** A publicly accessible storage account does not automatically prove that information was downloaded. Actual access must be investigated using available evidence.
 
-| **Field** | **Investigation Record** |
+## 6. Incident Escalation and Responsibilities
+
+The following responsibilities are proposed for FinRetail Global.
+
+| **Role** | **Responsibility** |
 |---|---|
-| Hunt ID | Assign a unique reference |
-| Date | Date of investigation |
-| Analyst | Analyst name |
-| Hypothesis | What suspicious activity are we looking for? |
-| Data Source | Sentinel or Defender XDR |
-| Query | KQL query used |
-| Findings | Results of the investigation |
-| False Positives | Legitimate activity identified |
-| Conclusion | Investigation outcome |
-| Recommended Action | Further action or escalation required |
-| Evidence | Relevant screenshots, event details or investigation records |
+| SOC Analyst | Review alerts, investigate activity and document findings |
+| SOC Team Lead | Review investigation findings and coordinate escalation |
+| IT Support Team | Assist with affected devices, accounts and system recovery |
+| Cloud Administrator | Investigate and remediate Azure security issues |
+| Security Manager | Coordinate major incidents and security decisions |
+| Privacy or Compliance Team | Assess potential privacy and regulatory reporting requirements |
+| Business Management | Approve major business-impacting decisions where required |
 
-### Possible Hunt Outcomes
+Actual role assignments and escalation contacts must be confirmed by management.
 
-- **Suspicious activity identified:** Further investigation or incident escalation is required.
-- **False positive:** Activity was investigated and found to have a legitimate explanation.
-- **No findings:** No matching suspicious activity was identified during the hunt.
+## 7. Evidence Collection and Documentation
 
-## 5. Proposed Hunting Schedule
+Every security incident should have an investigation record.
 
-The following is a proposed schedule for FinRetail Global's SOC team.
+The SOC analyst should document:
 
-| **Hunting Activity** | **Frequency** |
+| **Field** | **Information to Record** |
 |---|---|
-| Identity and authentication threats | Weekly |
-| Endpoint and suspicious process activity | Weekly |
-| Phishing and email threats | Weekly |
-| Cloud configuration risks | Weekly |
-| Emerging threat indicators | As required |
+| Incident ID | Unique incident reference |
+| Detection Date | Date and time the incident was identified |
+| Incident Type | Phishing, account compromise, malware or data exposure |
+| Severity | Critical, High, Medium or Low |
+| Affected Assets | Users, devices, accounts or cloud resources |
+| Alert Source | Sentinel, Defender XDR or another source |
+| Investigation | Actions performed and findings |
+| Containment | Actions taken to limit the incident |
+| Recovery | Actions taken to restore services |
+| Evidence | Relevant logs, screenshots and investigation records |
+| Escalation | Teams or management notified |
+| Final Status | Open, Investigating, Contained or Closed |
 
-The schedule can be adjusted based on security risks, available resources and new threat information.
+Evidence should be stored securely and handled according to the organisation's evidence retention and access requirements.
 
-## 6. Security Tools
+## 8. Lessons Learned and Continuous Improvement
 
-| **Tool** | **Purpose** |
-|---|---|
-| Microsoft Sentinel | Search and analyse security logs using KQL |
-| Microsoft Defender XDR | Investigate security incidents across supported Microsoft services |
-| Microsoft Defender for Endpoint | Review endpoint activity and suspicious processes |
-| Microsoft Entra ID | Investigate user sign-ins and identity activity |
-| Microsoft Defender for Cloud | Review cloud security risks and recommendations |
+After an incident has been resolved, the SOC team should review what happened and identify improvements.
 
-**Note:** Sentinel and Defender XDR use different investigation environments and data tables. The required data sources, permissions and licensing must be available before running the queries.
+The review should consider:
 
-## 7. Findings and Reporting
+- How the incident was detected.
+- Whether the response was effective.
+- Which security controls failed or were missing.
+- Whether additional monitoring is required.
+- Whether existing detection rules need improvement.
+- Whether staff awareness or security training needs updating.
+- Whether incident response procedures need revision.
 
-After each hunt, the SOC analyst should:
+The findings should be used to improve the organisation's security posture and reduce the likelihood of similar incidents.
 
-- Record the investigation results.
-- Identify suspicious activity and possible false positives.
-- Preserve relevant evidence.
-- Escalate suspected security incidents.
-- Recommend improvements to security monitoring.
-- Update detection rules when necessary.
+## 9. Implementation Status
 
-Hunt findings should also be reviewed to identify repeated patterns and areas where additional security controls may be required.
+This document describes proposed incident response procedures for the fictional FinRetail Global case study.
 
-## 8. Implementation Status
+The playbooks are design recommendations and have not been implemented as production procedures.
 
-The hunting queries and investigation scenarios in this document represent proposed threat-hunting activities.
+Actual response actions must be tested in an authorised lab environment and approved before being used in production.
 
-Actual findings, evidence and confirmed incidents will only be recorded after authorised testing in the lab environment.
+Automated response actions should also be reviewed for permissions, business impact and approval requirements.
 
-Queries must be checked against the available tables, fields and permissions before being used.
+## 10. Conclusion
 
-The Sentinel `SigninLogs` table and Defender XDR Advanced Hunting tables must be available in their respective environments.
+Incident response playbooks help the SOC team respond to cybersecurity incidents in a consistent and organised way.
 
-The proposed hunting schedule is a recommendation and does not represent an established production SOC process.
+By following these procedures, FinRetail Global can improve its ability to investigate phishing, compromised accounts, malware and cloud data exposure.
 
-## 9. Conclusion
+The proposed playbooks provide a foundation for stronger incident management, faster containment and continuous security improvement.
 
-Threat hunting helps FinRetail Global identify suspicious activity that may not be detected by existing security alerts.
-
-By regularly investigating identity, endpoint, email and cloud activity, the SOC team can improve threat detection, reduce security risks and strengthen incident response.
-
-**Project status:** Proposed SOC threat-hunting procedures and investigation queries. Production threat-hunting activities have not been claimed.
-
-## References
-
-- [Microsoft Sentinel documentation](https://learn.microsoft.com/en-us/azure/sentinel/)
-- [Microsoft Defender XDR Advanced Hunting](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview)
-- [MITRE ATT&CK Framework](https://attack.mitre.org/)
+**Project status:** Proposed SOC incident response procedures. Production implementation has not been completed or claimed.
