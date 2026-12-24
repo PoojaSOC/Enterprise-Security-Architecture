@@ -2,11 +2,13 @@
 
 ## 1. Architecture Purpose and Scope
 
-The purpose of this document is to present a proposed enterprise security architecture for FinRetail Global.
+The purpose of this document is to present the proposed enterprise security architecture for FinRetail Global.
 
-The architecture uses Microsoft security technologies to strengthen identity protection, endpoint security, cloud security, data protection and security monitoring.
+FinRetail Global is a fictional Australian financial services and retail technology organisation. The proposed architecture uses Microsoft security technologies to strengthen identity protection, endpoint security, cloud security, network security, data protection and security monitoring.
 
-The design aims to provide multiple layers of protection across the company's IT environment while supporting secure business operations.
+The design aims to provide multiple layers of protection across the organisation's IT environment while supporting secure business operations.
+
+This document provides an overview of the proposed design. Detailed technical designs are maintained in the individual architecture documents.
 
 ## 2. Architecture Design Principles
 
@@ -23,10 +25,11 @@ The proposed architecture follows these security principles:
 
 The proposed architecture connects identity, endpoint, cloud, network and data protection controls with centralised security monitoring.
 
+### Architecture Diagram
+
 ```mermaid
 flowchart TB
-
-    USERS["Employees, Administrators, Developers and Contractors"]
+    USERS["Employees, Administrators and Contractors"]
 
     subgraph IDENTITY["Identity and Access Security"]
         ENTRA["Microsoft Entra ID"]
@@ -35,82 +38,81 @@ flowchart TB
     end
 
     subgraph ENDPOINT["Endpoint Security"]
-        INTUNE["Microsoft Intune"]
         MDE["Microsoft Defender for Endpoint"]
+        INTUNE["Microsoft Intune"]
         ASR["Attack Surface Reduction"]
     end
 
+    subgraph EMAIL["Email Security"]
+        MDO["Microsoft Defender for Office 365"]
+        EMAILPROT["Email and Phishing Protection"]
+    end
+
     subgraph CLOUD["Cloud and Network Security"]
-        AZURE["Microsoft Azure"]
         DFC["Microsoft Defender for Cloud"]
-        NET["Firewall and Network Segmentation"]
+        AZPOLICY["Azure Policy"]
+        FIREWALL["Azure Firewall and Network Segmentation"]
     end
 
     subgraph DATA["Data Protection"]
         PURVIEW["Microsoft Purview"]
-        DLP["Data Loss Prevention"]
-        LABELS["Sensitivity Labels and Classification"]
+        DLP["DLP and Sensitivity Labels"]
+        ENCRYPT["Data Encryption"]
     end
 
-    subgraph SOC["Centralised Security Operations"]
+    subgraph MONITORING["Security Monitoring and Response"]
         XDR["Microsoft Defender XDR"]
         SENTINEL["Microsoft Sentinel"]
-        SOAR["Automation and Incident Response"]
+        SOC["Security Operations Centre"]
+        PLAYBOOKS["Sentinel Playbooks"]
     end
 
     USERS --> ENTRA
     ENTRA --> MFA
     ENTRA --> PIM
 
-    USERS --> INTUNE
-    INTUNE --> MDE
+    USERS --> MDE
     MDE --> ASR
+    INTUNE --> MDE
 
-    ENTRA --> AZURE
-    AZURE --> DFC
-    AZURE --> NET
+    USERS --> MDO
+    MDO --> EMAILPROT
 
-    AZURE --> PURVIEW
+    ENTRA --> CLOUD
+    DFC --> AZPOLICY
+    CLOUD --> FIREWALL
+
+    USERS --> DATA
     PURVIEW --> DLP
-    PURVIEW --> LABELS
+    PURVIEW --> ENCRYPT
 
-    ENTRA --> XDR
-    MDE --> XDR
-    DFC --> SENTINEL
+    IDENTITY --> XDR
+    ENDPOINT --> XDR
+    EMAIL --> XDR
+    CLOUD --> SENTINEL
+    DATA --> SENTINEL
     XDR --> SENTINEL
-    PURVIEW --> SENTINEL
-
-    SENTINEL --> SOAR
-
-    classDef user fill:#e8eef7,stroke:#45658a,color:#172b45
-    classDef identity fill:#e9e2ff,stroke:#7556b5,color:#30204f
-    classDef endpoint fill:#dceeff,stroke:#3678b8,color:#163b60
-    classDef cloud fill:#dff3ec,stroke:#39836c,color:#174b3a
-    classDef data fill:#fff0d9,stroke:#c58b35,color:#674315
-    classDef soc fill:#e2f0e2,stroke:#47804a,color:#214c25
-
-    class USERS user
-    class ENTRA,MFA,PIM identity
-    class INTUNE,MDE,ASR endpoint
-    class AZURE,DFC,NET cloud
-    class PURVIEW,DLP,LABELS data
-    class XDR,SENTINEL,SOAR soc
+    SENTINEL --> SOC
+    SOC --> PLAYBOOKS
 ```
+
+*Note: This diagram represents the proposed logical architecture. Actual integrations and data flows will depend on licensing, configuration and implementation.*
 
 ## 4. Main Security Technology Components
 
-| Security Area | Proposed Technology | Main Purpose |
+| **Security Area** | **Proposed Technology** | **Main Purpose** |
 |---|---|---|
 | Identity | Microsoft Entra ID | Manage identities and access |
 | Authentication | MFA and Conditional Access | Verify users and control access |
 | Privileged Access | Microsoft Entra PIM | Manage administrative permissions |
 | Endpoint | Microsoft Defender for Endpoint | Detect and respond to endpoint threats |
 | Device Management | Microsoft Intune | Manage device security and compliance |
+| Email Security | Microsoft Defender for Office 365 | Protect against phishing and malicious email |
 | Cloud | Microsoft Defender for Cloud | Improve cloud security posture and workload protection |
 | Network | Azure Firewall and network segmentation | Control and restrict network traffic |
 | Data Protection | Microsoft Purview | Protect and govern sensitive information |
 | SIEM | Microsoft Sentinel | Collect and analyse security events |
-| XDR | Microsoft Defender XDR | Correlate security alerts across supported workloads |
+| XDR | Microsoft Defender XDR | Correlate security signals across supported workloads |
 | Automation | Sentinel playbooks | Support automated incident response |
 
 ## 5. Integration Between Security Layers
@@ -119,21 +121,25 @@ The proposed architecture connects the different security technologies to provid
 
 - Identity controls verify users before granting access.
 - Endpoint controls protect company devices and monitor suspicious activity.
+- Email security controls help detect and prevent phishing and malicious email.
 - Cloud controls monitor Azure resources and help identify configuration weaknesses.
 - Data protection controls help prevent unauthorised access and sharing of sensitive information.
-- Defender XDR correlates security signals across supported Microsoft security products.
-- Microsoft Sentinel provides centralised security monitoring and investigation.
-- Automation and incident response playbooks help the SOC respond consistently to security alerts.
+- Microsoft Defender XDR correlates security signals across supported Microsoft security products.
+- Microsoft Sentinel provides centralised security monitoring, event analysis and investigation.
+- Sentinel playbooks can support automated response actions where integrations and permissions have been configured.
+
+**Important distinction:** Defender XDR focuses on correlating security signals across supported Microsoft security products. Microsoft Sentinel provides broader SIEM capabilities for collecting and analysing security data from connected sources. They work together but serve different purposes.
 
 ## 6. Alignment with Management Requirements
 
-| Management Requirement | Proposed Architecture Solution |
+| **Management Requirement** | **Proposed Architecture Solution** |
 |---|---|
 | Implement Zero Trust | MFA, Conditional Access, PIM and least-privilege access |
 | Reduce phishing incidents | MFA, email security and Defender for Office 365 |
 | Improve detection and response | Defender XDR, Sentinel and response playbooks |
 | Protect customer information | Microsoft Purview, DLP and sensitivity labels |
 | Enable secure remote working | Intune, device compliance and Conditional Access |
+| Improve cloud security | Defender for Cloud, Azure Policy and network controls |
 | Meet compliance requirements | Security policies, monitoring, data protection and audit evidence |
 
 ## 7. Architecture Assumptions and Design Boundaries
@@ -146,13 +152,28 @@ The following points apply to this proposed design:
 - Network security requirements will be confirmed through further technical assessment.
 - Implementation priorities must remain within the approved AUD $250,000 cybersecurity improvement budget.
 - Proposed controls are design recommendations and are not considered implemented until configuration and validation are completed.
+- The architecture is designed for the fictional FinRetail Global case study. Practical labs are separate authorised training exercises and do not demonstrate production deployment.
 
-## 8. Conclusion
+## 8. Related Architecture Documents
+
+The following documents provide further technical detail for individual security areas:
+
+- Identity and Email Security Architecture
+- Endpoint Security Architecture
+- Cloud and Network Security Architecture
+- Data Protection Architecture
+- Backup and Disaster Recovery Architecture
+
+Together, these documents provide the detailed designs supporting the enterprise security architecture.
+
+## 9. Conclusion
 
 The proposed enterprise security architecture provides a layered approach to protecting FinRetail Global's IT environment.
 
-It connects identity, endpoint, cloud, network and data protection technologies with centralised security monitoring.
+It connects identity, endpoint, email, cloud, network and data protection technologies with centralised security monitoring.
 
 The architecture supports the organisation's Zero Trust objectives, improves threat detection and response, protects sensitive information and provides a foundation for stronger security governance.
 
-Further detailed designs and practical validation will be documented in the relevant architecture and implementation sections.
+Further detailed designs and practical validation activities are documented in the relevant architecture and implementation sections.
+
+**Project status:** Proposed architecture design. Production deployment has not been completed or claimed.
