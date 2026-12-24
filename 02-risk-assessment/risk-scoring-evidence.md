@@ -2,38 +2,43 @@
 
 ## 1. Purpose
 
-This document explains why each cybersecurity risk received its likelihood and impact score.
+This document explains the likelihood and impact scores assigned to the 12 cybersecurity risks identified in the FinRetail Global case study.
 
-The scores are based on the incidents, security gaps and business environment described in the FinRetail Global case study.
+The scores are based on known security incidents, identified security gaps and the organisation's business environment.
 
 ## 2. Risk Scoring Justification
 
-| Risk ID | Risk | Likelihood | Impact | Risk Score | Evidence and Reason |
-|---|---|---:|---:|---:|---|
-| R-01 | Phishing and credential compromise | 4 | 5 | 20 | A finance officer was successfully phished. MFA is not enabled for standard users. |
-| R-02 | Ransomware infection | 4 | 5 | 20 | A previous ransomware incident affected 35 laptops and one file server, causing AUD $250,000 business impact. |
-| R-03 | Azure storage data exposure | 4 | 5 | 20 | An Azure Storage Account was publicly exposed for 12 days, affecting 120,000 records. |
-| R-04 | Delayed threat detection | 4 | 4 | 16 | The company has basic log collection but no SIEM, SOAR or formal threat hunting process. |
-| R-05 | Privileged account compromise | 3 | 5 | 15 | Administrator MFA exists, but Privileged Identity Management (PIM) is not implemented. |
-| R-06 | Sensitive customer data leakage | 4 | 5 | 20 | The company stores 3 million customer records and does not have DLP or data classification controls. |
-| R-07 | Unmanaged devices and BYOD | 3 | 4 | 12 | Personal mobile phones are allowed, but there is no formal BYOD policy. |
-| R-08 | Cloud workload compromise | 3 | 4 | 12 | Cloud Security Posture Management and workload protection are not implemented. |
-| R-09 | Regulatory non-compliance | 3 | 5 | 15 | The company must meet several regulatory and security requirements, while important security controls are missing. |
-| R-10 | Backup and recovery readiness | 3 | 4 | 12 | Daily backups exist, but the case study does not describe backup protection or recovery testing. |
-| R-11 | Unauthorised internal access | 3 | 4 | 12 | Conditional Access and PIM are not implemented. Access permissions and least-privilege controls need further review. |
-| R-12 | Unauthorised network access | 3 | 4 | 12 | Network access controls are not described in the case study. Further assessment is required. |
+Risk Score = Likelihood × Impact
+
+| Risk ID | Risk | Likelihood | Impact | Score | Severity | Evidence |
+|---|---|---:|---:|---:|---|---|
+| R-01 | Phishing and credential compromise | 5 | 5 | 25 | Critical | Previous phishing incident and no enforced MFA for standard users. |
+| R-02 | Ransomware infection | 5 | 5 | 25 | Critical | Previous ransomware incident affected 35 laptops and one server. |
+| R-03 | Azure storage data exposure | 4 | 5 | 20 | Critical | Storage account publicly exposed for 12 days, affecting approximately 120,000 records. |
+| R-04 | Delayed threat detection | 5 | 4 | 20 | Critical | No SIEM, SOAR or formal threat hunting process. |
+| R-05 | Privileged account compromise | 4 | 5 | 20 | Critical | No PIM; privileged access controls require improvement. |
+| R-06 | Sensitive customer data leakage | 4 | 5 | 20 | Critical | 3 million customer records and no formal DLP or data classification controls. |
+| R-07 | Unmanaged devices and BYOD | 4 | 4 | 16 | High | Personal devices allowed without a formal BYOD policy. |
+| R-08 | Cloud workload compromise | 4 | 4 | 16 | High | No CSPM or workload protection. |
+| R-09 | Regulatory non-compliance | 3 | 5 | 15 | High | Important security controls are missing; compliance obligations require further assessment. |
+| R-10 | Inadequate recovery readiness | 3 | 5 | 15 | High | Daily backups exist, but backup protection and recovery testing are not documented. |
+| R-11 | Unauthorised internal access | 3 | 4 | 12 | High | No Conditional Access or PIM; least-privilege controls require review. |
+| R-12 | Unauthorised network access | 3 | 4 | 12 | High | Network access controls require further technical assessment. |
 
 ## 3. Risk Scoring Summary
 
-- **Critical:** 4 risks
-- **High:** 8 risks
-- **Moderate:** 0 risks
-- **Low:** 0 risks
+| Severity | Number of Risks |
+|---|---:|
+| Critical | 6 |
+| High | 6 |
+| Moderate | 0 |
+| Low | 0 |
+| **Total** | **12** |
 
 ## 4. Conclusion
 
-The scoring identifies phishing, ransomware, Azure data exposure and sensitive data leakage as the highest-priority risks.
+The assessment identifies six Critical and six High cybersecurity risks.
 
-These risks should receive priority when planning security improvements.
+Phishing, ransomware, cloud data exposure, delayed threat detection, privileged account compromise and sensitive data leakage require priority attention.
 
-Some risks require further technical validation because the case study does not provide complete information about the existing controls.
+Some scores are initial analyst estimates and require further technical validation.
