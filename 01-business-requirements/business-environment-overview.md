@@ -127,10 +127,9 @@ The security architecture must consider the following constraints:
 
 ## 8. Business-to-Security Architecture
 
-The following diagram illustrates how the organisation's business requirements connect to the proposed security architecture.
+The following diagram illustrates how FinRetail Global's business requirements connect to the proposed security architecture.
 
-[FinRetail Global Business-to-Security Architecture](../03-security-architecture/diagrams/business-to-security-architecture.png)
-
+[View FinRetail Global Business-to-Security Architecture](https://github.com/PoojaSOC/Enterprise-Security-Architecture/blob/main/08-screenshots-sanitised/business-to-security-architecture.png)
 ---
 
 ## 9. My Responsibilities
