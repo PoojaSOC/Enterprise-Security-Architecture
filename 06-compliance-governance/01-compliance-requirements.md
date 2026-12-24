@@ -215,24 +215,28 @@ flowchart TD
 
 ## 9. Compliance Evidence
 
-FinRetail Global should maintain evidence to demonstrate that security controls are implemented and operating effectively.
+FinRetail should maintain evidence demonstrating that relevant security controls are implemented and operating effectively.
 
-Required evidence includes:
+Examples include:
 
-- Approved information security policies.
-- Information security risk register.
-- Risk treatment records.
-- MFA and Conditional Access configurations.
-- Privileged access reviews.
-- Microsoft Defender security reports.
-- Microsoft Sentinel monitoring and incident records.
-- Vulnerability assessment reports.
-- Patch management reports.
-- Backup and recovery test results.
-- Data classification and DLP configurations.
-- Security audit findings.
-- Data breach investigation records.
-- Employee security awareness training records.
+| Evidence | Purpose |
+|---|---|
+| Approved information security policies | Demonstrates documented security governance. |
+| Information security risk register | Records identified risks and their ownership. |
+| Risk treatment records | Shows how security risks are addressed or accepted. |
+| MFA and Conditional Access configurations | Supports evidence of identity security controls. |
+| Privileged access review records | Demonstrates oversight of administrative permissions. |
+| Microsoft Defender security reports | Provides evidence of endpoint security monitoring. |
+| Microsoft Sentinel monitoring and incident records | Supports evidence of security logging and investigation. |
+| Vulnerability assessment reports | Records identified technical weaknesses. |
+| Patch management reports | Demonstrates software update activities. |
+| Backup and recovery test results | Provides evidence of recovery readiness. |
+| Data classification and DLP configurations | Supports evidence of information protection controls. |
+| Audit findings and corrective action records | Demonstrates compliance review and improvement. |
+| Data breach investigation records | Documents breach assessments and decisions. |
+| Security awareness training records | Demonstrates employee security awareness activities. |
+
+Evidence should be stored securely, assigned an appropriate owner and reviewed at suitable intervals.
 
 ## 10. Compliance Priorities
 
