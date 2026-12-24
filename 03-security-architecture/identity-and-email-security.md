@@ -2,19 +2,19 @@
 
 ## 1. Purpose
 
-The purpose of this document is to explain how FinRetail Global can protect employee identities, privileged accounts and business email.
+This document proposes security controls to protect FinRetail Global's employee identities, privileged accounts and business email.
 
-The design aims to reduce phishing attacks, prevent unauthorised access and protect sensitive company information.
+The design aims to reduce phishing-related account compromise and prevent unauthorised access to company resources.
 
 ## 2. Current Security Challenges
 
-The case study identifies the following identity and email security gaps:
+The case study identifies the following weaknesses:
 
 - MFA is enabled only for administrators.
 - Standard employees do not have mandatory MFA.
 - Conditional Access policies are not configured.
 - Privileged Identity Management (PIM) is not implemented.
-- A finance employee was tricked into entering credentials on a fake Microsoft 365 login page.
+- A finance employee entered credentials into a fake Microsoft 365 login page.
 - Attackers accessed the employee's mailbox and created email forwarding rules.
 
 These weaknesses increase the risk of account compromise and sensitive information exposure.
@@ -23,121 +23,138 @@ These weaknesses increase the risk of account compromise and sensitive informati
 
 ### 3.1 Microsoft Entra ID
 
-Microsoft Entra ID will be used as the central identity and access management platform.
+Microsoft Entra ID is proposed as the central identity and access management platform.
 
-It will help FinRetail Global manage employee identities and control access to company applications and resources.
+It will help manage employee identities and control access to company applications and resources.
 
 ### 3.2 Multi-Factor Authentication (MFA)
 
-MFA will be required for all employees, administrators and contractors.
+MFA should be required for all employees, administrators and contractors.
 
-MFA adds an extra verification step when users sign in. This helps protect accounts even if an attacker obtains a password.
+It adds an additional verification step during sign-in, helping protect accounts even if passwords are stolen.
 
 ### 3.3 Conditional Access
 
-Conditional Access policies will check sign-in conditions before allowing access.
+Conditional Access evaluates sign-in conditions before allowing access.
 
 Proposed policies include:
 
-- Require MFA for all users.
-- Block sign-ins from high-risk locations where appropriate.
-- Require compliant devices for access to sensitive company resources.
-- Apply stronger access controls to administrator accounts.
+- Require MFA for users.
+- Block high-risk sign-ins where appropriate.
+- Require compliant devices for access to sensitive resources.
+- Apply stronger controls to administrator accounts.
 - Block legacy authentication where supported and tested.
 
 ### 3.4 Privileged Identity Management (PIM)
 
-PIM will help control access to administrator roles.
+PIM helps control access to administrator roles.
 
 Proposed controls include:
 
-- Use just-in-time privileged access.
-- Require approval for selected sensitive roles.
-- Require MFA for privileged role activation.
-- Review administrator access regularly.
-- Remove unnecessary permanent administrator permissions.
+- Just-in-time privileged access.
+- Approval for selected sensitive roles.
+- MFA for privileged role activation.
+- Regular administrator access reviews.
+- Removal of unnecessary permanent administrator permissions.
 
 ## 4. Proposed Email Security Controls
 
 ### 4.1 Microsoft Defender for Office 365
 
-Microsoft Defender for Office 365 will provide additional protection against email-based threats.
+Microsoft Defender for Office 365 is proposed to provide additional protection against email-based threats.
 
 Proposed controls include:
 
-- Safe Links to check potentially harmful links.
-- Safe Attachments to analyse suspicious email attachments.
+- **Safe Links:** Check potentially harmful links.
+- **Safe Attachments:** Analyse suspicious email attachments.
 - Anti-phishing policies.
 - Protection against impersonation attempts.
 - Detection of suspicious email activity.
 
 ### 4.2 Email Authentication
 
-FinRetail Global should configure and monitor:
+FinRetail Global should configure and monitor three email authentication standards:
 
-- SPF – identifies authorised mail servers.
-- DKIM – helps verify that email messages have not been altered.
-- DMARC – provides a policy for handling emails that fail authentication checks.
+- **SPF:** Identifies authorised mail servers.
+- **DKIM:** Helps verify that email messages have not been altered.
+- **DMARC:** Defines how receiving email systems should handle messages that fail authentication checks.
 
 These controls help reduce email spoofing and impersonation risks.
 
-### 4.3 Mailbox Monitoring
+### 4.3 Mailbox Protection
 
-Security monitoring should identify suspicious mailbox activity, including:
+The organisation should monitor:
 
 - Unexpected email forwarding rules.
-- Unusual sign-in activity.
 - Suspicious inbox rules.
 - Unusual mailbox access.
 - Unexpected changes to email settings.
 
+These controls directly address the mailbox compromise experienced by the finance employee.
+
 ## 5. Proposed Identity and Email Security Architecture
 
-The following diagram shows how the proposed controls work together.
+The following diagram shows how identity protection and email security work together.
 
-```mermaid
+```mermaid id="q8m2vz"
 flowchart TD
-    A[Employees and Administrators] --> B[Microsoft Entra ID]
+    A["Employees and Administrators"]
+    B["Microsoft Entra ID"]
+    C["MFA"]
+    D["Conditional Access"]
+    E["PIM"]
+    F["Microsoft 365 and Business Applications"]
 
-    B --> C[MFA]
-    B --> D[Conditional Access]
-    B --> E[Privileged Identity Management]
+    G["Incoming and Outgoing Email"]
+    H["Defender for Office 365"]
+    I["Safe Links and Safe Attachments"]
+    J["SPF, DKIM and DMARC"]
 
-    C --> F[Secure Authentication]
+    K["Identity and Email Security Alerts"]
+    L["Microsoft Defender XDR"]
+    M["Microsoft Sentinel"]
+    N["Security Team Investigation"]
+
+    A --> B
+    B --> C
+    C --> D
     D --> F
-    E --> G[Controlled Admin Access]
+    E --> B
 
-    F --> H[Microsoft 365]
-    H --> I[Exchange Online]
+    G --> H
+    H --> I
+    G --> J
 
-    I --> J[Defender for Office 365]
-    J --> K[Safe Links and Safe Attachments]
-    J --> L[Anti-Phishing Protection]
-
-    I --> M[Mailbox Activity Monitoring]
-
-    G --> N[Defender XDR and Microsoft Sentinel]
+    B --> K
+    H --> K
+    K --> L
+    L --> M
     M --> N
-    J --> N
 
-    N --> O[Security Alerts and Incident Response]
+    classDef identity fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef email fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef monitoring fill:#fef3c7,stroke:#d97706,color:#78350f
+
+    class A,B,C,D,E,F identity
+    class G,H,I,J email
+    class K,L,M,N monitoring
 ```
 
 ## 6. Monitoring and Incident Response
 
-Identity and email security alerts should be monitored through Microsoft Defender XDR and Microsoft Sentinel.
+Identity and email alerts should be monitored through Microsoft Defender XDR and Microsoft Sentinel, where the required integrations are configured.
 
 The security team should investigate:
 
 - Repeated failed sign-in attempts.
-- Unusual sign-in locations.
+- Unusual sign-in activity.
 - Suspicious mailbox forwarding rules.
 - Phishing messages and malicious links.
 - Unexpected administrator role changes.
 
 If an account is compromised, the response should include:
 
-1. Disable or restrict the compromised account where appropriate.
+1. Restrict or disable the compromised account where appropriate.
 2. Reset the user's password.
 3. Revoke active sessions and refresh tokens.
 4. Remove malicious mailbox forwarding rules.
@@ -146,19 +163,21 @@ If an account is compromised, the response should include:
 
 ## 7. Expected Security Benefits
 
-The proposed identity and email controls will help FinRetail Global:
+The proposed architecture will help FinRetail Global:
 
-- Reduce the risk of phishing-related account compromise.
+- Reduce phishing-related account compromise.
 - Protect employee and administrator accounts.
-- Prevent unauthorised access to Microsoft 365.
+- Prevent unauthorised access to company resources.
 - Improve detection of suspicious mailbox activity.
-- Reduce the risk of sensitive business information being exposed.
-- Support Zero Trust security requirements.
+- Reduce the risk of sensitive information exposure.
+- Support Zero Trust security principles.
 
 ## 8. Conclusion
 
-Strong identity and email security are important for protecting FinRetail Global against phishing and unauthorised access.
+Strong identity and email security are essential for protecting FinRetail Global against phishing and unauthorised access.
 
-Implementing Microsoft Entra ID MFA, Conditional Access, PIM and Defender for Office 365 will strengthen account protection and improve email security.
+The proposed use of Microsoft Entra ID, MFA, Conditional Access, PIM and Defender for Office 365 will strengthen account protection and improve email security.
 
-The proposed controls should be tested and introduced in stages before full production deployment.
+These improvements support the treatment of R-01 (Phishing and Credential Compromise), R-05 (Privileged Account Compromise) and R-11 (Unauthorised Internal Access).
+
+These are proposed architecture improvements and have not been deployed in a production environment.
