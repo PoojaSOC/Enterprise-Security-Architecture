@@ -128,7 +128,7 @@ SigninLogs
 
 **Hypothesis:** A malicious Office document may cause Word, Excel or PowerPoint to launch unusual command interpreters.
 
-**MITRE ATT&CK:** T1059 – Command and Scripting Interpreter
+**MITRE ATT&CK:** T1059.001 – PowerShell
 
 **KQL Query:**
 
