@@ -123,37 +123,37 @@ Systems should only be restored after the security team has assessed the threat 
 
 ## 7. Roles and Responsibilities
 
+The following responsibilities are proposed for the backup and disaster recovery process.
+
 | Role | Responsibility |
 |---|---|
 | Security Manager | Oversee incident response and recovery decisions. |
-| Security Engineers | Investigate incidents and support technical recovery. |
-| SOC Analysts | Monitor alerts and identify suspicious activity. |
-| IT Team | Manage backups and restore systems. |
-| Business Owners | Confirm business recovery priorities. |
+| Security Engineers | Support technical investigation and recovery activities. |
+| SOC Analysts | Monitor security alerts and identify suspicious activity. |
+| IT / Infrastructure Team | Manage backup operations and system restoration. |
+| Business Owners | Confirm business recovery priorities and acceptable recovery targets. |
 | Compliance Officer | Maintain relevant recovery and compliance evidence. |
 
-## 8. Implementation Priorities and Expected Benefits
+## 8. Implementation Priorities
 
-Proposed implementation activities:
+The following activities support the proposed backup and disaster recovery architecture:
 
-- Review existing backup arrangements.
-- Identify critical systems and business information.
-- Agree on RTO and RPO targets.
-- Improve backup access controls and protection.
-- Introduce protected backup copies where appropriate.
-- Schedule regular restoration testing.
-- Document and test disaster recovery procedures.
+- Assess existing backup protection and recovery arrangements.
+- Confirm critical systems and business recovery requirements.
+- Agree on RTO and RPO targets with business owners.
+- Review backup access restrictions and protection.
+- Establish protected backup copies where required.
+- Schedule and document restoration testing.
+- Maintain and periodically review disaster recovery procedures.
 
-These improvements will help reduce permanent data loss, improve ransomware recovery, minimise service disruption and support business continuity.
-
-Implementation costs must be considered within the AUD $250,000 cybersecurity improvement budget and prioritised alongside other security requirements.
+Implementation should be coordinated with the wider security rollout and considered within the AUD 250,000 first-year cybersecurity improvement budget.
 
 ## 9. Conclusion
 
-Backup and disaster recovery are essential for protecting FinRetail Global against ransomware, system failures and accidental data loss.
+This backup and disaster recovery architecture explains how FinRetail Global can better protect its backups and recover important business systems after ransomware attacks or other incidents.
 
-The proposed architecture focuses on secure backups, restricted access, recovery testing, monitoring and documented disaster recovery procedures.
+It covers backup protection, restricted access, monitoring, recovery testing and disaster recovery responsibilities.
 
-These improvements support the treatment of R-02 (Ransomware Infection) and R-10 (Inadequate Recovery Readiness).
+The architecture addresses two identified risks: R-02 (Ransomware Infection) and R-10 (Inadequate Recovery Readiness).
 
-All recommendations are proposed improvements for the fictional case study and have not been deployed in a production environment.
+These controls form part of the proposed security architecture and require approval and validation before implementation in FinRetail Global's production environment.
