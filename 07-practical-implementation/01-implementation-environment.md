@@ -59,8 +59,8 @@ These projects demonstrate practical training activities completed in controlled
 |---|---|
 | Identity Security | Practical exercises completed |
 | Endpoint Security | Practical exercises completed |
-| Cloud Security | Practical work planned |
-| Security Monitoring | Practical work planned |
+| Cloud Security | Practical exercises completed |
+| Security Monitoring | Practical exercises completed |
 | Data Protection | Practical work planned |
 
 ## 7. Scope and Limitations
