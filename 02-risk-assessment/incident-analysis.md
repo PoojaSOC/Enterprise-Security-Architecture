@@ -87,9 +87,7 @@ The financial impact of the Azure Storage exposure has not been quantified.
 
 ### What Happened?
 
-A finance employee entered their login credentials into a fake Microsoft 365 login page.
-
-Attackers gained access to the employee's mailbox, created email forwarding rules and accessed sensitive financial communications.
+A finance employee's mailbox was compromised through a phishing attack. The attacker created email forwarding rules, accessed invoice-related information and monitored external communications.
 
 **Business impact:** AUD $75,000.
 
@@ -182,7 +180,7 @@ The initial infection method was not identified.
 | Azure Storage exposure | Azure Policy, RBAC, private endpoints and cloud security monitoring. |
 | Ransomware | Microsoft Defender for Endpoint, ASR rules, patch management and protected backups. |
 
-## 6. Incident-to-Control Architecture
+## 6. Architecture Explanation
 
 The architecture below shows how FinRetail Global can use security controls to prevent, detect and respond to the three cybersecurity incidents identified in the case study.
 
