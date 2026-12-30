@@ -4,7 +4,7 @@
 
 This document records the security controls explored through practical training exercises supporting the proposed FinRetail security architecture.
 
-The activities focus on understanding how identity and endpoint security controls can help protect an organisation.
+The activities focus on understanding how identity, endpoint, cloud security and monitoring controls can help protect an organisation.
 
 ## 2. Practical Activities
 
@@ -14,9 +14,9 @@ The activities focus on understanding how identity and endpoint security control
 | PC-02 | Access Control | Configured a Conditional Access policy in report-only mode | Completed in training lab |
 | PC-03 | Endpoint Onboarding | Onboarded a Windows device to Microsoft Defender for Endpoint | Completed in training lab |
 | PC-04 | Endpoint Protection | Reviewed and configured Defender Antivirus protection settings | Completed in training lab |
-| PC-05 | Attack Surface Reduction | Explored endpoint protection and ASR policy settings | Partially completed |
-| PC-06 | Security Monitoring | Explore security alerts and investigate events | Planned |
-| PC-07 | Cloud Security | Review Azure resource security and access settings | Planned |
+| PC-05 | Attack Surface Reduction | Explored endpoint protection and ASR policy settings | Completed in training lab |
+| PC-06 | Security Monitoring | Used Microsoft Sentinel to review Azure Activity events and investigate storage account changes | Completed in training lab |
+| PC-07 | Cloud Security | Reviewed Azure Storage security settings and validated storage access | Completed in training lab |
 
 ## 3. Practical Implementation Approach
 
@@ -33,9 +33,11 @@ The exercises follow a simple process:
 
 Centralised security monitoring is an important part of the proposed FinRetail architecture.
 
-Microsoft Sentinel and Defender XDR are considered for future monitoring and investigation activities.
+Practical exercises have explored Microsoft Sentinel for reviewing Azure Activity events, identifying storage account configuration changes and investigating security-related activity.
 
-Further exercises will explore security events, suspicious activity and alert investigation when the required lab environment is available.
+Microsoft Defender XDR has also been used in endpoint investigation exercises to review device activity and security telemetry.
+
+These activities demonstrate selected monitoring and investigation capabilities in controlled training environments. They do not represent a fully deployed enterprise SOC or production monitoring service.
 
 ## 5. Practical Evidence
 
