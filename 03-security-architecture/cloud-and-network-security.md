@@ -114,9 +114,10 @@ Proposed controls include:
 - Restrict administrative access.
 - Monitor remote sign-in activity.
 
+
 ## 5. Proposed Cloud and Network Security Architecture
 
-The following diagram shows how the proposed cloud and network security controls work together.
+The following diagram shows how identity, network security, Azure resources, cloud protection and centralised monitoring work together.
 
 ```mermaid
 flowchart TD
@@ -124,11 +125,10 @@ flowchart TD
     B["Customer Applications and APIs"]
 
     A --> C["Microsoft Entra ID"]
-    B --> D["Azure Network Security"]
-
     C --> E["MFA and Conditional Access"]
-    E --> D
+    E --> D["Azure Network Security"]
 
+    B --> D
     D --> F["Azure Firewall"]
     F --> G["Network Segmentation"]
 
@@ -136,21 +136,26 @@ flowchart TD
     G --> I["Azure SQL Database"]
     G --> J["Azure Storage"]
 
-    K["Microsoft Defender for Cloud"] --> L["CSPM and Workload Protection"]
-    L --> H
-    L --> I
-    L --> J
+    K["Microsoft Defender for Cloud"]
+    K --> L["CSPM and Workload Protection"]
+    L -.-> H
+    L -.-> I
+    L -.-> J
 
-    M["Azure Policy"] --> N["Configuration Governance"]
-    N --> H
-    N --> I
-    N --> J
+    M["Azure Policy"]
+    M --> N["Configuration Governance"]
+    N -.-> H
+    N -.-> I
+    N -.-> J
 
-    H --> O["Microsoft Sentinel"]
-    I --> O
-    J --> O
-    F --> O
-    K --> O
+    H --> P["Azure Diagnostic and Activity Logs"]
+    I --> P
+    J --> P
+    F --> P
+    K --> P
+
+    P --> Q["Azure Monitoring Integrations"]
+    Q --> O["Microsoft Sentinel"]
 
     classDef identity fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
     classDef network fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
@@ -160,57 +165,58 @@ flowchart TD
     class A,B,C,E identity
     class D,F,G network
     class H,I,J,K,L,M,N cloud
-    class O monitoring
+    class P,Q,O monitoring
 ```
 
-## 6. Monitoring and Security Management
 
-Cloud and network security events should be monitored centrally.
+## 6. Cloud Security Monitoring
 
-Proposed monitoring activities include:
+Cloud security monitoring supports the detection and investigation of suspicious activity involving Azure resources.
 
-- Detecting changes to Azure resource configurations.
-- Monitoring public access settings on storage accounts.
-- Reviewing unusual network traffic.
-- Monitoring administrator activity.
-- Investigating suspicious access to cloud resources.
-- Reviewing Defender for Cloud security recommendations.
+As part of the practical project, Microsoft Sentinel was configured and connected to Azure Activity data.
 
-Microsoft Sentinel can collect and analyse supported security logs from Azure and other connected services.
+KQL queries were used to analyse Azure Storage account activity, including successful configuration changes. A detection query was developed and tested for successful storage account write operations.
 
-## 7. Expected Security Benefits
+These activities demonstrate practical cloud activity monitoring and detection in the lab environment.
 
-The proposed architecture will help FinRetail Global:
+Further enterprise monitoring should cover relevant Azure resources, network activity and supported Defender for Cloud security alerts.
 
-- Reduce the risk of public cloud data exposure.
-- Improve visibility of Azure security weaknesses.
-- Protect cloud applications and workloads.
-- Restrict unauthorised network access.
-- Improve secure remote working.
-- Protect customer and financial information.
-- Improve detection and investigation of cloud security incidents.
+## 7. Practical Validation and Evidence
+
+The following cloud security activities were completed in the practical lab:
+
+- Configured Microsoft Sentinel and its Log Analytics workspace.
+- Connected the Azure Activity data connector.
+- Analysed Azure Storage account activity using KQL.
+- Tested detection logic for successful Azure Storage account configuration changes.
+- Enabled and reviewed storage diagnostic logs.
+- Validated Blob access through the lab environment.
+
+The practical results demonstrate selected monitoring and storage security capabilities. They do not establish that the complete proposed cloud and network architecture has been deployed in FinRetail Global's production environment.
+
+Supporting screenshots and technical details are maintained in the relevant practical implementation documentation.
 
 ## 8. Implementation Considerations
 
-The organisation should introduce these controls in stages:
+The proposed architecture requires consideration of:
 
-1. Review existing Azure resources and configurations.
-2. Identify publicly accessible storage accounts.
-3. Review access permissions and apply RBAC.
-4. Assess Defender for Cloud and CSPM requirements.
-5. Design network segmentation.
-6. Review Azure Firewall and secure remote access requirements.
-7. Enable appropriate monitoring and security alerts.
-8. Test security controls before production deployment.
+- Azure resource configurations and existing access permissions.
+- Defender for Cloud capabilities and licensing.
+- Storage access restrictions and private connectivity requirements.
+- Network segmentation and firewall design.
+- Secure remote access requirements.
+- Integration with centralised security monitoring.
 
-Licensing, network design, implementation costs and operational requirements should be reviewed against the AUD $250,000 cybersecurity improvement budget.
+Implementation should be assessed against the available AUD 250,000 cybersecurity improvement budget, technical dependencies and operational requirements.
 
 ## 9. Conclusion
 
-Cloud and network security are essential for protecting FinRetail Global's applications, infrastructure and sensitive information.
+This cloud and network security architecture explains how FinRetail Global can better protect its Azure resources, applications, storage and network connections.
 
-The proposed use of Microsoft Defender for Cloud, CSPM, Azure Firewall, network segmentation and secure storage configurations will help improve the organisation's security posture.
+It covers cloud security monitoring, access restrictions, configuration governance, network protection and secure remote access.
 
-These improvements support the treatment of R-03 (Azure Storage Data Exposure), R-08 (Cloud Workload Compromise), R-11 (Unauthorised Internal Access) and R-12 (Unauthorised Network Access).
+The architecture supports the treatment of R-03 (Azure Storage Data Exposure), R-08 (Cloud Workload Compromise) and R-12 (Unauthorised Network Access).
 
-These are proposed architecture improvements and have not been deployed in a production environment.
+Practical Azure Storage and Microsoft Sentinel activities have also been completed in a separate lab environment to demonstrate selected cloud monitoring and detection capabilities.
+
+The remaining architecture recommendations require organisational approval and validation before production implementation.
