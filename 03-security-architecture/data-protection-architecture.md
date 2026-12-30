@@ -192,10 +192,10 @@ The proposed architecture will help FinRetail Global:
 
 ## 9. Conclusion
 
-Data protection is essential for FinRetail Global because the organisation manages large volumes of sensitive customer and financial information.
+This data protection architecture explains how FinRetail Global can better protect sensitive customer, financial and business information.
 
-The proposed use of Microsoft Purview, data classification, sensitivity labels, DLP and encryption will strengthen information protection and reduce the risk of data leakage.
+It covers data classification, sensitivity labels, DLP, encryption and information access protection.
 
-These improvements support the treatment of R-03 (Azure Storage Data Exposure), R-06 (Sensitive Customer Data Leakage) and R-11 (Unauthorised Internal Access).
+The architecture supports the treatment of R-03 (Azure Storage Data Exposure) and R-06 (Sensitive Customer Data Leakage).
 
-These are proposed architecture improvements and have not been deployed in a production environment.
+The proposed controls require organisational approval and validation before implementation in FinRetail Global's production environment.
