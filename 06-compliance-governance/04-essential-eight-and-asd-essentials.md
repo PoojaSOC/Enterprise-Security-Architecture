@@ -37,7 +37,7 @@ Based on the incidents in the case study, FinRetail should focus on the followin
 
 Implementation should be planned according to risk, available resources and the approved cybersecurity budget.
 
-## 4. ASD Essentials – Future Consideration
+## 4. ASD Essentials – Future Consideration and Alignment
 
 ASD Essentials expands on the Essential Eight by providing broader cybersecurity guidance for enterprise IT, cloud and operational technology environments.
 
