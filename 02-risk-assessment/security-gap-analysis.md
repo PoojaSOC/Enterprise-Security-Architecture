@@ -4,7 +4,9 @@
 
 This document identifies security gaps in FinRetail Global's current IT environment.
 
-The analysis is based on the business case study, previous security incidents and existing security controls. It recommends improvements to reduce cybersecurity risks and protect company systems and customer information.
+The analysis is based on the business case study, previous security incidents and existing security controls. It identifies areas requiring improvement and provides recommendations to reduce cybersecurity risks and protect company systems and customer information.
+
+The identified gaps represent the original environment described in the case study. Practical security controls have also been configured and tested in separate lab environments as part of this project. These lab activities provide supporting technical experience and validation but do not represent production deployment within FinRetail Global.
 
 ## 2. Identity and Access Management Gaps
 
@@ -36,7 +38,7 @@ Stolen passwords or phishing attacks could allow unauthorised access to employee
 
 **Business impact**
 
-Basic antivirus protection does not provide the same detection and investigation capabilities as EDR. The previous ransomware incident affected 35 laptops and one file server, causing four days of recovery and approximately AUD $250,000 in business impact.
+Basic antivirus protection does not provide the same detection and investigation capabilities as EDR. The previous ransomware incident affected 35 laptops and one file server, causing four days of recovery and approximately AUD 250,000 in business impact.
 
 **Recommended improvements**
 - Deploy Microsoft Defender for Endpoint.
@@ -132,7 +134,7 @@ Weak network and remote access controls could allow attackers or compromised dev
 - Introduce a formal BYOD policy.
 - Apply Intune device compliance and review access from unmanaged devices.
 
-**Related risks:** R-07, R-11, R-12
+**Related risks:** R-07, R-12
 
 ## 8. Compliance and Governance Gaps
 
@@ -173,15 +175,32 @@ Weak security governance may increase the risk of regulatory non-compliance, fin
 | Cloud Security | No CSPM or workload protection | Defender for Cloud, Azure Policy | R-03, R-08 |
 | SOC Monitoring | No SIEM or SOAR | Sentinel, Defender XDR | R-04 |
 | Data Protection | No DLP or data classification | Microsoft Purview | R-06, R-10 |
-| Network and Remote Access | Controls require assessment | Segmentation, firewall, secure access | R-07, R-11, R-12 |
+| Network and Remote Access | Controls require assessment | Segmentation, firewall, secure access | R-07, R-12 |
 | Compliance | Governance and assessments need improvement | Compliance mapping and regular reviews | R-09 |
 
-## 10. Conclusion
+## 10. Practical Validation and Project Evidence
+
+Separate practical lab activities were completed to explore and validate selected security controls relevant to the identified gaps.
+
+These activities included:
+
+- Configuring Microsoft Sentinel and analysing Azure Storage activity using KQL.
+- Developing and testing a detection rule for successful Azure Storage account configuration changes.
+- Onboarding and checking Windows endpoints using Microsoft Defender for Endpoint.
+- Investigating benign PowerShell activity through Defender Advanced Hunting.
+
+The lab activities demonstrate practical implementation and investigation skills. They do not establish that the corresponding controls have been deployed across FinRetail Global's production environment.
+
+Supporting technical details and evidence are maintained in the relevant practical implementation project documentation.
+
+## 11. Conclusion
 
 The analysis identifies security gaps across identity management, endpoint protection, cloud security, security monitoring, data protection, network security and governance.
 
 Previous phishing, cloud exposure and ransomware incidents demonstrate the potential business impact of these weaknesses.
 
-FinRetail Global should prioritise the recommended improvements according to the Enterprise Cybersecurity Risk Register, available budget and management approval.
+The identified risks have been assessed and prioritised in the Enterprise Cybersecurity Risk Register. Recommended treatments are documented in the Risk Treatment Plan.
 
-These are proposed improvements for the fictional case study. They have not been deployed in a production environment.
+Practical lab activities have also been completed to configure and validate selected security technologies, providing supporting evidence of technical implementation and investigation skills.
+
+The recommended improvements for FinRetail Global's production environment remain subject to management approval, licensing, budget and operational readiness. The lab activities do not represent production deployment.
