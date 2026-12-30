@@ -21,9 +21,10 @@ The proposed architecture follows these security principles:
 - **Secure by Design:** Include security controls when designing systems and services.
 - **Compliance:** Align security controls with applicable regulatory and security requirements.
 
+
 ## 3. Proposed Enterprise Security Architecture
 
-The proposed architecture connects identity, endpoint, cloud, network and data protection controls with centralised security monitoring.
+The proposed architecture connects identity, endpoint, email, cloud, network and data protection controls with centralised security monitoring and incident response.
 
 ### Architecture Diagram
 
@@ -38,26 +39,31 @@ flowchart TB
     end
 
     subgraph ENDPOINT["Endpoint Security"]
-        MDE["Microsoft Defender for Endpoint"]
+        DEVICES["Company Endpoints"]
         INTUNE["Microsoft Intune"]
+        COMPLIANCE["Device Compliance"]
+        MDE["Microsoft Defender for Endpoint"]
         ASR["Attack Surface Reduction"]
     end
 
     subgraph EMAIL["Email Security"]
         MDO["Microsoft Defender for Office 365"]
-        EMAILPROT["Email and Phishing Protection"]
+        EMAILPROT["Safe Links, Safe Attachments and Anti-Phishing"]
     end
 
     subgraph CLOUD["Cloud and Network Security"]
+        AZURE["Azure Resources"]
         DFC["Microsoft Defender for Cloud"]
+        CSPM["CSPM and Workload Protection"]
         AZPOLICY["Azure Policy"]
         FIREWALL["Azure Firewall and Network Segmentation"]
     end
 
     subgraph DATA["Data Protection"]
+        INFORMATION["Customer and Business Information"]
         PURVIEW["Microsoft Purview"]
         DLP["DLP and Sensitivity Labels"]
-        ENCRYPT["Data Encryption"]
+        ENCRYPT["Encryption and Access Protection"]
     end
 
     subgraph MONITORING["Security Monitoring and Response"]
@@ -70,33 +76,57 @@ flowchart TB
     USERS --> ENTRA
     ENTRA --> MFA
     ENTRA --> PIM
+    MFA --> AZURE
+    MFA --> EMAIL
 
-    USERS --> MDE
+    USERS --> DEVICES
+    DEVICES --> MDE
+    DEVICES --> INTUNE
+    INTUNE --> COMPLIANCE
+    COMPLIANCE -. "Device compliance signals" .-> ENTRA
     MDE --> ASR
-    INTUNE --> MDE
 
-    USERS --> MDO
+    USERS --> EMAIL
+    EMAIL --> MDO
     MDO --> EMAILPROT
 
-    ENTRA --> CLOUD
-    DFC --> AZPOLICY
-    CLOUD --> FIREWALL
+    AZURE --> DFC
+    DFC --> CSPM
+    AZPOLICY --> AZURE
+    FIREWALL --> AZURE
 
-    USERS --> DATA
+    INFORMATION --> PURVIEW
     PURVIEW --> DLP
     PURVIEW --> ENCRYPT
 
-    IDENTITY --> XDR
-    ENDPOINT --> XDR
-    EMAIL --> XDR
-    CLOUD --> SENTINEL
-    DATA --> SENTINEL
+    MDE --> XDR
+    MDO --> XDR
+    ENTRA -. "Supported identity signals" .-> XDR
+    DFC -. "Supported security findings" .-> SENTINEL
+    AZURE -. "Activity and diagnostic logs" .-> SENTINEL
+    PURVIEW -. "Supported audit and DLP events" .-> SENTINEL
+
     XDR --> SENTINEL
     SENTINEL --> SOC
     SOC --> PLAYBOOKS
+
+    classDef identity fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef endpoint fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef email fill:#fce7f3,stroke:#db2777,color:#831843
+    classDef cloud fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    classDef data fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef monitoring fill:#fef3c7,stroke:#d97706,color:#78350f
+
+    class USERS,ENTRA,MFA,PIM identity
+    class DEVICES,INTUNE,COMPLIANCE,MDE,ASR endpoint
+    class EMAIL,MDO,EMAILPROT email
+    class AZURE,DFC,CSPM,AZPOLICY,FIREWALL cloud
+    class INFORMATION,PURVIEW,DLP,ENCRYPT data
+    class XDR,SENTINEL,SOC,PLAYBOOKS monitoring
 ```
 
-*Note: This diagram represents the proposed logical architecture. Actual integrations and data flows will depend on licensing, configuration and implementation.*
+*Note: This diagram represents the proposed logical architecture. Actual integrations and data flows depend on licensing, configuration, supported connectors and implementation.*
+
 
 ## 4. Main Security Technology Components
 
