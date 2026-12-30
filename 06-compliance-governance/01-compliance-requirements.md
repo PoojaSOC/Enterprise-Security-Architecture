@@ -106,7 +106,7 @@ FinRetail Global handles millions of customer records, making privacy protection
 | APP 1 – Open and Transparent Management | Privacy policies and accountability |
 | APP 8 – Cross-Border Disclosure | Overseas data flow assessment and governance |
 | APP 11 – Security of Personal Information | Encryption, access controls, DLP and monitoring |
-| APP 11 – Data Disposal | Retention policies and secure deletion |
+| APP 11.2 – Destruction and De-identification | Retention policies and secure deletion or de-identification when personal information is no longer needed, subject to applicable exceptions. |
 
 ### Notifiable Data Breaches (NDB) Scheme
 
@@ -126,7 +126,9 @@ FinRetail Global operates in Melbourne, Sydney, Brisbane and Colombo.
 
 The organisation should assess how personal information is accessed, stored and disclosed across these locations.
 
-APP 8 requires consideration of certain overseas disclosures of personal information, including applicable accountability arrangements.
+APP 8 applies to certain disclosures of personal information to overseas recipients. The organisation should determine whether information is shared with a separate overseas entity or recipient, rather than assuming that internal access by another office automatically constitutes an overseas disclosure.
+
+Where APP 8 applies, reasonable steps must be taken to ensure that the overseas recipient handles personal information in accordance with the Australian Privacy Principles, subject to applicable exceptions.
 
 ## 6. GDPR Alignment
 
