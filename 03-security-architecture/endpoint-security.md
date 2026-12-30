@@ -91,103 +91,97 @@ Backup protection and recovery arrangements are covered separately in the Backup
 
 ## 4. Proposed Endpoint Security Architecture
 
-The following diagram shows how endpoint protection, device management and security monitoring work together.
+The following diagram shows how endpoint protection, device management, security alerts and centralised monitoring work together. Controls will be applied according to the operating system and capabilities supported by each device.
 
-```mermaid id="e9k4pv"
+```mermaid
 flowchart TD
-    A["Windows Laptops and Desktops"]
+    A["Windows 11 Laptops and Desktops"]
     B["Windows and Linux Servers"]
     C["Supported Mobile Devices"]
 
-    A --> D["Endpoint Protection"]
+    A --> D["Endpoint Security Controls"]
     B --> D
-    C --> E["Mobile Device Management"]
+    C --> E["Device Management"]
 
     D --> F["Microsoft Defender Antivirus"]
-    D --> G["Defender for Endpoint EDR"]
-    D --> H["Attack Surface Reduction"]
+    D --> G["Microsoft Defender for Endpoint"]
+    D --> H["Attack Surface Reduction Rules"]
 
     E --> I["Microsoft Intune"]
     I --> J["Device Compliance Policies"]
 
-    F --> K["Endpoint Security Alerts"]
+    F --> K["Endpoint Security Telemetry"]
     G --> K
     H --> K
-    J --> L["Device Compliance Status"]
+    J --> L["Device Compliance Information"]
 
-    K --> M["Microsoft Sentinel"]
-    L --> N["Access Decisions"]
-    
+    K --> M["Microsoft Defender XDR"]
+    M --> N["Microsoft Sentinel"]
+    L --> O["Access Decisions"]
+    O --> P["Microsoft Entra ID and Conditional Access"]
+
     classDef device fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
     classDef protection fill:#dcfce7,stroke:#16a34a,color:#14532d
     classDef monitoring fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef identity fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
 
     class A,B,C device
     class D,E,F,G,H,I,J protection
     class K,L,M,N monitoring
+    class O,P identity
 ```
-
 ## 5. Endpoint Monitoring and Incident Response
 
-The security team should monitor endpoint alerts and investigate suspicious device activity.
+Endpoint security alerts and device activity should be monitored to identify suspicious behaviour.
 
-Important activities include:
+Relevant monitoring activities include:
 
 - Investigating malware and ransomware alerts.
-- Reviewing suspicious PowerShell activity.
-- Identifying unusual process execution.
+- Reviewing suspicious PowerShell and process activity.
 - Checking endpoint protection status.
 - Identifying devices with outdated security updates.
-- Reviewing device compliance results.
+- Reviewing device compliance information.
 
-If an endpoint is compromised, the response should include:
+If an endpoint is compromised, the security team should investigate the alert, isolate the device where appropriate, remove malicious activity and validate the device before returning it to normal use.
 
-1. Identify the affected device.
-2. Investigate the security alert.
-3. Isolate the device where appropriate.
-4. Identify the threat and its impact.
-5. Remove malicious activity.
-6. Apply required security updates.
-7. Restore the device if necessary.
-8. Monitor the device after recovery.
-9. Document the incident and response actions.
+Detailed alert correlation and SOC response procedures are covered in the SIEM/SOAR Architecture.
 
-Relevant endpoint alerts can be forwarded to Microsoft Sentinel for centralised monitoring. Detailed alert correlation and SOC workflows are covered in the SIEM/SOAR Architecture.
+## 6. Practical Validation and Evidence
 
-## 6. Expected Security Benefits
+As part of the practical endpoint security work, Microsoft Defender for Endpoint was used to validate endpoint onboarding and security telemetry.
 
-The proposed architecture will help FinRetail Global:
+The live endpoint spot check included:
 
-- Improve protection against malware and ransomware.
-- Detect suspicious endpoint activity.
-- Improve visibility across company devices.
-- Reduce the risk of endpoint compromise.
-- Improve device compliance.
-- Support faster security investigations.
+- Checking the pilot device in the Defender device inventory.
+- Generating benign PowerShell `Get-Date` activity on WIN11-SOC-02.
+- Reviewing the resulting process event in Microsoft Defender XDR Advanced Hunting.
+- Comparing the observed process details with the test activity.
+
+This provides practical evidence that the selected endpoint was onboarded and that the tested process activity was collected.
+
+The lab validation demonstrates selected endpoint monitoring capabilities. It does not establish enterprise-wide endpoint deployment or complete ransomware protection across FinRetail Global.
+
+Supporting screenshots are maintained in the practical implementation evidence.
 
 ## 7. Implementation Considerations
 
-Proposed implementation activities:
+Before wider deployment, FinRetail Global should:
 
-1. Review existing endpoint security settings.
-2. Identify company devices and operating systems.
-3. Confirm Defender for Endpoint and Intune licensing.
-4. Onboard supported endpoints.
-5. Configure antivirus protection.
-6. Introduce and test ASR rules in audit mode.
-7. Create device compliance policies.
-8. Connect relevant endpoint alerts to central monitoring.
-9. Test device investigation and isolation procedures.
-10. Review security alerts and improve protection regularly.
+- Confirm endpoint operating systems and supported security capabilities.
+- Review Defender for Endpoint and Intune licensing.
+- Define separate requirements for workstations, servers and mobile devices.
+- Test antivirus and ASR configurations before wider enforcement.
+- Establish device compliance requirements.
+- Validate endpoint monitoring and incident response procedures.
 
-Implementation costs should be considered within the AUD $250,000 cybersecurity improvement budget.
+Implementation should be coordinated with the wider security rollout and considered within the AUD 250,000 cybersecurity improvement budget.
 
 ## 8. Conclusion
 
-Endpoint security is important for protecting FinRetail Global's laptops, servers and mobile devices.
+This endpoint security architecture explains how FinRetail Global can better protect its laptops, servers and mobile devices.
 
-The proposed use of Microsoft Defender for Endpoint, Defender Antivirus, ASR and Microsoft Intune will improve endpoint protection, device visibility and security monitoring.
+It covers endpoint protection, EDR, Attack Surface Reduction, device management and security monitoring.
 
-These improvements support the treatment of R-02 (Ransomware Infection), R-04 (Delayed Threat Detection) and R-07 (Unmanaged Devices and BYOD).
+The architecture supports the treatment of R-02 (Ransomware Infection), R-04 (Delayed Threat Detection) and R-07 (Unmanaged Devices and BYOD).
 
-These are proposed architecture improvements and have not been deployed in a production environment.
+Practical Microsoft Defender for Endpoint validation has also been completed in a separate lab environment. The proposed enterprise-wide controls require further approval and validation before production deployment.
