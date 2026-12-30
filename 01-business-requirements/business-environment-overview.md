@@ -45,33 +45,51 @@ The organisation requires a modern enterprise security architecture to protect c
 
 ## 3. Business Problems
 
-The organisation has experienced three significant cybersecurity incidents.
+FinRetail Global has experienced several security incidents that have affected business operations, customer information and financial stability.
 
-| Incident | Business Impact |
-|---|---|
-| Phishing and mailbox compromise | AUD $75,000 estimated financial impact |
-| Public Azure Storage exposure | 120,000 records exposed for 12 days |
-| Ransomware attack | AUD $250,000 business impact and four days of recovery |
+### 3.1 Phishing and Mailbox Compromise
 
-These incidents demonstrate weaknesses in identity security, cloud configuration, endpoint protection and security monitoring.
+An employee's mailbox was compromised through a phishing attack. The attacker created email forwarding rules, accessed invoice-related information and monitored external communications.
 
-**Combined known financial impact: AUD $325,000**, excluding any additional financial impact from the exposed records.
+**Estimated financial impact:** AUD 75,000.
 
----
+### 3.2 Azure Storage Data Exposure
+
+An Azure Storage account was publicly accessible for 12 days, exposing approximately 120,000 records. The exposed information included customer records, financial information and internal documentation.
+
+This incident highlighted weaknesses in cloud storage configuration, access control and monitoring.
+
+**Financial impact:** Not separately quantified in the supplied case study.
+
+### 3.3 Ransomware Attack
+
+A ransomware incident affected 35 employee laptops and one file server. Business operations were disrupted, and recovery took four days.
+
+**Estimated business impact:** AUD 250,000.
+
+### 3.4 Combined Known Financial Impact
+
+The phishing incident and ransomware attack represent a combined known financial impact of AUD 325,000.
+
+This amount is calculated from the two financial figures supplied in the case study. It does not include any additional financial impact arising from the Azure Storage exposure.
+
 
 ## 4. Current Security Gaps
 
-| Security Domain | Identified Weakness |
-|---|---|
-| Identity | MFA only enabled for administrators; no Conditional Access or PIM |
-| Endpoint | No EDR, centralised endpoint monitoring or device compliance policies |
-| Email | Phishing attack resulted in mailbox compromise |
-| Cloud | No CSPM, workload protection or cloud governance framework |
-| SOC | No SIEM, SOAR or formal threat hunting process |
-| Data Protection | No DLP, data classification or information protection labels |
-| Remote Access | Personal mobile devices allowed without a formal BYOD policy |
+The existing technology environment has several security weaknesses that increase the organisation's exposure to cyber threats.
 
----
+| Security Area | Existing Controls | Identified Weakness |
+|---|---|---|
+| Identity and Access Management | Microsoft Entra ID and on-premises Active Directory are in use. MFA is enabled for administrators. | MFA is not enforced for standard users. Conditional Access and Privileged Identity Management (PIM) are not implemented. |
+| Endpoint Security | Microsoft Defender Antivirus is available on endpoints. | Centralised endpoint detection and response (EDR) monitoring and device compliance management are not established. |
+| Cloud Security | Azure workloads and storage services are in use. Basic Azure security capabilities are available. | Cloud security monitoring, configuration management and workload protection are limited. |
+| Security Monitoring | Basic log collection is available. | Centralised SIEM, SOAR and structured threat-hunting capabilities are not established. |
+| Data Protection | Daily backups are performed. | Data classification, sensitivity labels and Data Loss Prevention (DLP) controls are not established. Backup integrity, restoration testing and recovery effectiveness have not been confirmed. |
+| Remote Access | Employees and contractors require access to business systems from different locations. | A consistent Zero Trust approach and formal device-based access controls are not established. |
+| Governance and Compliance | The organisation has identified relevant regulatory and security requirements. | Formal security governance, control monitoring and compliance evidence management require improvement. |
+
+These gaps highlight the need for a structured security architecture that improves identity protection, endpoint security, cloud security, data protection and security monitoring.
+
 
 ## 5. Management Requirements
 
@@ -110,20 +128,20 @@ For example, PCI DSS applies where payment card data is stored, processed or tra
 Formal certification is outside the scope of this educational project.
 
 ---
-
 ## 7. Project Constraints
 
-The security architecture must consider the following constraints:
+The proposed security architecture must consider the following business and technical constraints:
 
-- Maximum approved cybersecurity budget of AUD $250,000.
-- Limited security team consisting of six professionals.
-- Existing hybrid cloud and on-premises infrastructure.
-- Minimise disruption to daily business operations.
-- Prioritise existing Microsoft 365 E5 capabilities where suitable.
-- Protect customer information and financial transactions.
-- Introduce security controls in phases to reduce implementation risks.
-
----
+- **Budget:** The total project budget is limited to AUD 250,000.
+- **Business continuity:** Security improvements must be introduced without unnecessarily disrupting daily business operations.
+- **Existing infrastructure:** The proposed architecture must consider the organisation's existing Microsoft 365, Microsoft Entra ID, Active Directory and Azure environments.
+- **Licensing requirements:** Some proposed security controls may require additional Microsoft licensing or third-party services.
+- **Implementation resources:** The organisation has a small security team, so proposed controls must consider available staff, skills and operational responsibilities.
+- **System dependencies:** Implementation must consider dependencies between identity services, endpoints, cloud workloads and business applications.
+- **Phased implementation:** Security improvements should be introduced in stages, with testing and validation before wider deployment.
+- **Risk management:** High-priority security risks should be addressed first, while remaining risks should be documented and managed.
+- **Validation and evidence:** Proposed controls must be assessed before being described as implemented or validated. Lab results must be distinguished from enterprise-wide deployment and testing.
+- **Regulatory requirements:** The architecture must consider applicable privacy, security and industry requirements, including the Australian Privacy Act, Essential Eight, ISO 27001, PCI-DSS and GDPR where applicable.
 
 ## 8. Business-to-Security Architecture
 
