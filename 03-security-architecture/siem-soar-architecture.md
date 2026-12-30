@@ -174,11 +174,12 @@ flowchart TB
     ANALYTICS --> ALERTS
 
     ALERTS --> SOC
-    SOC --> AUTOMATION
+    ALERTS --> AUTOMATION
     AUTOMATION --> PLAYBOOKS
     PLAYBOOKS --> LOGIC
     LOGIC --> ACTIONS
-    ACTIONS --> SOC
+    SOC -. "Analyst oversight and approval" .-> ACTIONS
+    ACTIONS -. "Response results" .-> SOC
 ```
 
 *Note: This diagram represents the proposed logical design. Actual integrations depend on connector availability, licensing, permissions and configuration.*
