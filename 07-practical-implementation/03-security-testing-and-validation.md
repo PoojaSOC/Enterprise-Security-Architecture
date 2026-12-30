@@ -14,9 +14,9 @@ The aim is to confirm whether each tested configuration behaves as expected and 
 | TV-02 | Conditional Access | Policy configuration and report-only setting | Configured in training lab; enforcement not tested |
 | TV-03 | Defender for Endpoint | Windows device onboarding | Successful onboarding reported in training lab |
 | TV-04 | Defender Antivirus | Antivirus and real-time protection status | Protection settings reported as enabled |
-| TV-05 | Attack Surface Reduction | Endpoint protection policy settings | Partially completed; further validation required |
-| TV-06 | Security Monitoring | Review of security alerts and events | Pending further practical testing |
-| TV-07 | Azure Security | Review of cloud resource security settings | Pending further practical testing |
+| TV-05 | Attack Surface Reduction | Endpoint protection and ASR policy settings | Practical exercise completed in training lab |
+| TV-06 | Security Monitoring | Review of Azure Activity events and storage write detection | Microsoft Sentinel practical validation completed in training lab |
+| TV-07 | Azure Security | Azure Storage security settings and storage access validation | Practical validation completed in training lab |
 
 ## 3. How Results Are Recorded
 
@@ -71,7 +71,7 @@ Further validation should include:
 
 - Testing access policies with suitable test accounts.
 - Reviewing endpoint alerts and protection events.
-- Exploring security event investigation.
+- Exploring additional security event investigation.
 - Reviewing Azure resource access configurations.
 - Recording issues and recommending corrective actions.
 
