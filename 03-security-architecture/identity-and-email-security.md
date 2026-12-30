@@ -70,6 +70,7 @@ Proposed controls include:
 - Anti-phishing policies.
 - Protection against impersonation attempts.
 - Detection of suspicious email activity.
+- Provide phishing awareness training and a process for employees to report suspicious emails.
 
 ### 4.2 Email Authentication
 
