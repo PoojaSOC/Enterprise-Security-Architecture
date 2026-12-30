@@ -4,7 +4,7 @@
 
 The FinRetail Global Enterprise Security Architecture project strengthened my understanding of enterprise cybersecurity architecture, security operations, risk management and business resilience.
 
-The objective was to design a proposed integrated security solution for a simulated financial services and retail technology organisation with 500 employees, approximately 3 million customer records and an allocated security improvement budget of AUD $250,000.
+The objective was to design a proposed integrated security solution for a simulated financial services and retail technology organisation with 500 employees, approximately 3 million customer records and an allocated security improvement budget of AUD 250,000.
 
 The project involved identifying security gaps, assessing business risks, designing security improvements and exploring how Microsoft security technologies could support the organisation.
 
@@ -61,7 +61,7 @@ Through the architecture project, research and practical training exercises, I d
 - Security budgeting and implementation planning.
 - Technical documentation and evidence management.
 
-My practical experience includes Microsoft Entra ID and Microsoft Defender for Endpoint training exercises. Other areas have been explored through architecture design and research and require further practical validation.
+My practical experience includes Microsoft Entra ID, Privileged Access Management, Microsoft Defender for Endpoint, Microsoft Sentinel and Azure security training exercises. These activities included identity configuration, endpoint onboarding and protection, Azure Storage security validation and security event investigation. Other areas have been explored through architecture design and research and require further practical validation.
 
 ## 5. Technical Challenges and Lessons
 
@@ -112,7 +112,7 @@ Based on the project findings, the following actions should be considered:
 5. Introduce appropriate data classification and information protection controls.
 6. Regularly test backup restoration and recovery procedures.
 7. Establish ongoing security reviews and control validation.
-8. Manage implementation costs within the approved AUD $250,000 budget.
+8. Manage implementation costs within the approved AUD 250,000 budget.
 
 A phased implementation approach would help FinRetail introduce improvements while managing operational disruption and financial constraints.
 
@@ -145,7 +145,6 @@ Rather than duplicating screenshots across repositories, the following GitHub pr
 These projects provide supporting evidence of practical training activities, configurations and learning outcomes.
 
 The evidence demonstrates practical experience in controlled lab environments and should not be interpreted as proof of deployment within FinRetail's production environment.
-
 
 ## 10. Final Conclusion
 
