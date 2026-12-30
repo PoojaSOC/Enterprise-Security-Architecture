@@ -25,9 +25,11 @@ Selected security technologies have been explored through practical training exe
 | Technology | Practical Progress |
 |---|---|
 | Microsoft Entra ID | User creation, security groups and Conditional Access exercises |
-| Microsoft Defender for Endpoint | Windows device onboarding and endpoint protection exercises |
+| Microsoft Defender for Endpoint | Windows device onboarding, endpoint protection and ASR policy exercises |
+| Microsoft Sentinel | Azure Activity log analysis, storage account write detection and security event investigation |
+| Microsoft Azure | Azure Storage security configuration and access validation exercises |
 
-These activities demonstrate practical learning and configuration experience. They were completed in training environments, not FinRetail's production infrastructure.
+These activities demonstrate practical learning and configuration experience across identity, endpoint, cloud security and security monitoring. They were completed in controlled training environments, not FinRetail's production infrastructure.
 
 ## 4. Outstanding Improvements
 
@@ -59,6 +61,6 @@ These measures should be recorded after implementation to establish a reliable b
 
 The proposed security architecture provides a clear direction for improving FinRetail's security posture.
 
-Practical exercises in Microsoft Entra ID and Defender for Endpoint have provided experience with selected security configurations.
+Practical exercises in Microsoft Entra ID, Defender for Endpoint, Microsoft Sentinel and Azure have provided experience with selected security configurations.
 
 However, the organisation's overall security improvement cannot yet be confirmed. Production deployment, testing and ongoing monitoring are required before the effectiveness of these improvements can be measured.
