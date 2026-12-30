@@ -64,7 +64,7 @@ gantt
 | Business and security assessment | Documented business requirements and current security position. | Business requirements and security gap analysis. |
 | Risk assessment | Identified and prioritised cybersecurity risks. | Risk register, risk heat map and treatment plan. |
 | Security architecture | Proposed enterprise security design. | Architecture documents and diagrams. |
-| Security improvements | Documented identity, endpoint, email and cloud security outcomes. | Approved design documents and implementation records. |
+| Security improvements | Documented identity, endpoint, email and cloud security outcomes. | Approved design documents and implementation records and relevant validation evidence. | 
 | SOC operations | Defined security monitoring and incident handling processes. | SOC procedures, threat hunting and incident response playbooks. |
 | Security validation | Evidence that selected security controls have been tested. | Test results, findings and sanitised screenshots. |
 | Compliance review | Assessment of relevant security and regulatory requirements. | Compliance mapping and gap assessment. |
@@ -91,7 +91,7 @@ Monitoring activities should include:
 
 - Reviewing completed and outstanding milestones.
 - Recording delays, implementation issues and dependencies.
-- Tracking expenditure against the approved AUD $250,000 project budget.
+- Tracking expenditure against the approved AUD 250,000 project budget.
 - Reviewing changes to cybersecurity risks.
 - Maintaining evidence of completed deliverables.
 - Reporting significant issues to the Security Manager.
