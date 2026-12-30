@@ -56,7 +56,7 @@ flowchart TD
 5. **Containment:** Actions are taken to prevent further damage.
 6. **Eradication:** Malicious activity is removed.
 7. **Recovery:** Affected systems and services are safely restored.
-8. **Lessons learned:** The incident is documented and security improvements are identified.
+8. **Monitoring and lessons learned:** Monitor affected systems for further suspicious activity, document the incident and identify security improvements.
 
 ## 4. Incident Severity Classification
 
@@ -139,7 +139,7 @@ The SOC analyst should escalate incidents according to the organisation's approv
 4. Isolate the affected device using an approved endpoint response action where appropriate.
 5. Escalate the incident if multiple devices or servers are affected.
 6. Identify potentially affected files, systems and accounts.
-7. Remove malicious files and activity using approved security procedures.
+7. Preserve relevant investigation evidence, then remove malicious files and activity using approved security procedures.
 8. Confirm that the affected endpoint is safe before reconnecting it.
 9. Coordinate recovery with the IT and infrastructure teams.
 10. Document the investigation and recovery actions.
