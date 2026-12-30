@@ -44,9 +44,10 @@ flowchart TD
     D --> G
     E --> H
 
-    F --> I["Enterprise Security Governance"]
-    G --> I
-    H --> I
+F --> I["Security Governance and Management Review"]
+G --> I
+H --> I
+I --> A
 ```
 
 The Security Manager coordinates the security functions and reports significant security risks and governance matters to senior management.
@@ -121,7 +122,7 @@ Regular security reviews will help ensure that security controls remain effectiv
 
 | Governance Activity | Proposed Frequency |
 |---|---|
-| Security alert monitoring | Continuous |
+| Security alert monitoring | Continuous during approved SOC monitoring coverage.|
 | Critical incident escalation | Immediate |
 | Vulnerability assessment | Monthly and after significant changes |
 | Privileged access review | Monthly |
