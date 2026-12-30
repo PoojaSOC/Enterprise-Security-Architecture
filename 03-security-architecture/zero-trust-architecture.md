@@ -89,15 +89,12 @@ Proposed controls:
 | Security Monitoring | Defender XDR and Sentinel | Detect and investigate security threats |
 | Network Security | Azure Firewall and network segmentation | Restrict access between network resources |
 
-## 5. Zero Trust Architecture Diagram
 
-The following diagram shows how the proposed Zero Trust security controls work together.
-
-```mermaid id="z3m7kq"
+```mermaid
 flowchart TB
     USERS["Employees and Administrators"]
-    APPS["Business Applications and Workloads"]
     DEVICES["Company and Approved BYOD Devices"]
+    APPS["Business Applications and Workloads"]
 
     subgraph VERIFY["1. Verify Explicitly"]
         ENTRA["Microsoft Entra ID"]
@@ -109,7 +106,7 @@ flowchart TB
     subgraph PRIVILEGE["2. Use Least Privilege"]
         RBAC["Role-Based Access Control"]
         PIM["Privileged Identity Management"]
-        REVIEWS["Access Reviews"]
+        REVIEWS["Regular Access Reviews"]
     end
 
     subgraph PROTECT["Security Protection"]
@@ -131,26 +128,29 @@ flowchart TB
     ENTRA --> MFA
     MFA --> CA
     DEVICECHECK --> CA
+    CA --> APPS
+
     CA --> RBAC
-    APPS --> RBAC
+    RBAC --> APPS
     RBAC --> PIM
-    PIM --> REVIEWS
+    PIM -. "Eligible administrator roles" .-> RBAC
+    REVIEWS -. "Periodic permission reviews" .-> RBAC
 
     DEVICES --> INTUNE
-    INTUNE --> MDE
+    DEVICES --> MDE
     APPS --> CLOUD
     APPS --> PURVIEW
     APPS --> NETWORK
 
-    ENTRA --> XDR
+    ENTRA -. "Supported identity signals" .-> XDR
     MDE --> XDR
-    CLOUD --> SENTINEL
-    PURVIEW --> SENTINEL
+    CLOUD -. "Supported security findings" .-> SENTINEL
     XDR --> SENTINEL
     SENTINEL --> SOC
 ```
 
 *Note: This is a proposed logical architecture. Actual access decisions, integrations and monitoring capabilities depend on product configuration, licensing and supported services.*
+
 
 ## 6. Applying Zero Trust to FinRetail Global
 
